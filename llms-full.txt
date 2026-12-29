@@ -132,13 +132,13 @@ Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projec
 A learning platform designed for Northern Nigeria.
 
 - Problem: Many learners in Northern Nigeria have weak internet and few courses made for them.
-- What I did: Co-built a hackathon platform for managing courses, students and instructors, with AI quizzes and a design for offline lessons.
-- Result: A working demo site that anyone can open.
-- Limit: It is a hackathon demo. Offline saving is only simulated, a standard quiz appears when the AI does not answer, and the home page numbers are samples.
-- Data: Courses, students, instructors and quiz questions. The numbers on the home page are samples.
-- Steps: Built an admin site where staff add courses, students and instructors. Connected an AI model that writes quiz questions, with a standard quiz ready if it does not answer. Designed the lessons and notices for people whose connection comes and goes. Planned the content in English and Hausa.
-- What it shows: When the connection drops, the site says so and points learners to the courses they have already downloaded. Offline saving still has to be built for real. In the hackathon version it is only imitated.
-- Open the site: https://v0-edu-chain-admin.vercel.app/
+- What I did: Co-built a learning site at a hackathon, then finished it with 8 short courses, quizzes and lessons you can save and read offline.
+- Result: In testing, a saved course opened with the server switched off, and the progress was still there after a reload.
+- Limit: The finished version is on GitHub. The open site is still the first hackathon version, with sample numbers. No teacher has reviewed the lessons yet.
+- Data: 8 courses with 32 lessons and 40 quiz questions, written for this project. No learner data is collected.
+- Steps: Gave each course its own lessons and quiz. Made the browser save a whole course, so it opens with no connection. Kept progress and quiz scores in the browser, with no account needed. Moved the optional AI help to the server, so its key never reaches the browser.
+- What it shows: The first version only imitated offline saving. The finished code really does it. A saved course takes less than 1 MB. Lessons are in English. Only the wallet guide has a Hausa version, and a Hausa speaker still has to check it.
+- Open the first version: https://v0-edu-chain-admin.vercel.app/
 - Open on GitHub: https://github.com/Ndifreke000/Edu-Chain-Hackerton
 
 ### Xandeum Observer
