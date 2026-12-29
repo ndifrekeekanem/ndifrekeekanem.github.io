@@ -1,6 +1,6 @@
 # Ndifreke Ekanem, portfolio
 
-My personal site: selected work, sixteen projects that sort themselves as you scroll, demos you can change, and where I have worked and studied. Plain HTML, CSS and JavaScript, with no build step.
+My personal site: selected work, sixteen projects that sort themselves as you scroll, demos you can change, and where I have worked and studied. Plain HTML, CSS and JavaScript.
 
 ## Run it
 
@@ -9,6 +9,8 @@ python3 -m http.server 8765
 ```
 
 Then open http://127.0.0.1:8765. The live site is https://ndifrekeekanem.github.io.
+
+After changing `assets/data.js`, run `node build.js` and commit what it writes.
 
 ## Files
 
@@ -20,6 +22,9 @@ Then open http://127.0.0.1:8765. The live site is https://ndifrekeekanem.github.
 | `assets/meet.mp4` | My animated introduction |
 | `assets/viction.js` | Figures published in my Viction dashboard on Dune |
 | `assets/data.js` | Projects, jobs and the cost model figures |
+| `build.js` | Writes the project pages, structured data, sitemap and plain-text profile from `data.js` |
+| `projects/` | One page for each project, written by `build.js` |
+| `llms.txt`, `llms-full.txt` | Plain-text profile for AI agents, written by `build.js` |
 | `assets/books.js` | Book suggestions from my recommender (673 books) |
 | `assets/cities.js` | Synthetic data for eight cities, 2015 to 2024 |
 

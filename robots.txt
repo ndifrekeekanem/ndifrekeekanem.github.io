@@ -1,0 +1,6 @@
+# Search engines and AI agents are welcome.
+# Plain-text profile: https://ndifrekeekanem.github.io/llms-full.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://ndifrekeekanem.github.io/sitemap.xml

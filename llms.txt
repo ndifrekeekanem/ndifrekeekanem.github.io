@@ -1,0 +1,47 @@
+# Ndifreke Ekanem
+
+> Ndifreke Ekanem is a data scientist, data analyst and instructor in Abuja, Nigeria, who builds dashboards, machine learning models, SQL analysis and data products. Open to work, remote or in Abuja.
+
+I am open to data analyst, analytics engineering and data engineering roles, remote or in Abuja.
+
+## Profile
+
+- [Full profile as plain text](https://ndifrekeekanem.github.io/llms-full.txt): experience, education, awards, certificates, skills and every project
+- [Main site](https://ndifrekeekanem.github.io/): interactive version, with demos
+- [All projects](https://ndifrekeekanem.github.io/projects/): index of project pages
+
+## Dashboards
+
+- [IT cost model](https://ndifrekeekanem.github.io/projects/excel/): Excel. Shows whether moving off old IT systems saves money.
+- [HR performance report](https://ndifrekeekanem.github.io/projects/powerbi/): Power BI. Three pages on staffing, performance and wellbeing.
+- [Airbnb prices](https://ndifrekeekanem.github.io/projects/airbnb/): Tableau. What drives the price of a short stay.
+- [Jobs and house prices](https://ndifrekeekanem.github.io/projects/nigeria/): Excel and Python. Eight cities, ten years and one trap to avoid.
+
+## Machine learning
+
+- [ASUU strike sentiment](https://ndifrekeekanem.github.io/projects/asuu/): Python. What 10,000 tweets said about the university strike.
+- [Book recommender](https://ndifrekeekanem.github.io/projects/books/): Python. Finds your next book from what similar readers liked.
+- [Fake news checker](https://ndifrekeekanem.github.io/projects/news/): Python. Five models compared on 79,000 news articles.
+- [Medical data report](https://ndifrekeekanem.github.io/projects/medical/): R. Which factors matter most in patient data.
+
+## Blockchain
+
+- [Viction retention](https://ndifrekeekanem.github.io/projects/viction/): SQL. Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
+- [Art/Peace activity](https://ndifrekeekanem.github.io/projects/artpeace/): SQL. How an online pixel art game grew over three seasons.
+- [Fake account finder](https://ndifrekeekanem.github.io/projects/sybil/): Rust. Spots one person hiding behind many wallets.
+- [Sentinel-X](https://ndifrekeekanem.github.io/projects/sentinel/): TypeScript. A prototype for asking a blockchain questions in plain English.
+
+## Products
+
+- [BlocRA](https://ndifrekeekanem.github.io/projects/blocra/): Rust and TypeScript. Blockchain analytics you can prove. Best Infrastructure Tooling, Buidlathon.
+- [EduChain](https://ndifrekeekanem.github.io/projects/educhain/): TypeScript. A learning platform designed for Northern Nigeria.
+- [Xandeum Observer](https://ndifrekeekanem.github.io/projects/xandeum/): TypeScript. Watches the health of a storage network.
+- [Kaduna AMR Watch](https://ndifrekeekanem.github.io/projects/amr/): SQL and Power BI. A team project tracking antibiotic resistance.
+
+## Contact
+
+- Contact buttons: https://ndifrekeekanem.github.io/#contact
+- LinkedIn: https://www.linkedin.com/in/ndifreke-ekanem3101/
+- GitHub: https://github.com/Ndifreke000
+- Dune: https://dune.com/ndii
+- X: https://x.com/ndii_ekanem

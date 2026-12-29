@@ -1,0 +1,291 @@
+# Ndifreke Ekanem
+
+Ndifreke Ekanem is a data scientist, data analyst and instructor in Abuja, Nigeria, who builds dashboards, machine learning models, SQL analysis and data products. Open to work, remote or in Abuja.
+
+Website: https://ndifrekeekanem.github.io/
+Updated: 2026-12-29
+
+## Looking for
+
+I am open to data analyst, analytics engineering and data engineering roles, remote or in Abuja.
+
+## Contact
+
+- Contact buttons: https://ndifrekeekanem.github.io/#contact
+- LinkedIn: https://www.linkedin.com/in/ndifreke-ekanem3101/
+- GitHub: https://github.com/Ndifreke000
+- Dune: https://dune.com/ndii
+- X: https://x.com/ndii_ekanem
+
+## Skills
+
+Python, SQL, R, Excel, Power BI, Tableau, Machine learning, Data analysis, Data visualization, Dune Analytics, On-chain analysis, Rust, TypeScript, FastAPI
+
+## Experience
+
+### Data Scientist, On-Chain Analyst and Instructor, The Buidl (Dune Africa)
+
+Apr 2025 to now. Abuja.
+
+- Co-founded Dune Africa, which teaches people to analyse blockchain data with SQL and Python.
+- Lead dashboard projects such as Sonic, EKUBO and Art/Peace.
+- Write research reports for early-stage teams and mentor new analysts.
+
+### Open Source Contributor, Open source
+
+Sep 2024 to now. Remote.
+
+- More than 240 merged pull requests across over 80 projects run by other people.
+- Work on smart contract security, payments, APIs, tests and web apps, mostly in Rust and TypeScript.
+- Recent examples: fuzz testing for Lafiya, reentrancy checks for StellarSwipe and safer payouts for PrediFi.
+
+### Project Manager and On-Chain Analyst, FiTech Community
+
+Sep 2024 to Feb 2025. Remote.
+
+- Ran projects from start to finish with developers, analysts and designers.
+- Co-built EduChain, an education platform for Northern Nigeria.
+- Turned blockchain numbers into clear stories for hackathon judges.
+
+### Lead Data Scientist and Instructor, Crystaledtech
+
+Feb 2024 to Sep 2024. Nigeria.
+
+- Designed machine learning pipelines with FastAPI.
+- Compared five models for detecting misinformation.
+- Trained students, including learners with accessibility needs.
+
+### Data Analyst, Greysoft Technologies
+
+Mar 2023 to Feb 2024. Nigeria.
+
+- Analysed sales and customer data to explain growth and decline.
+- Built automated KPI dashboards that cut manual reporting.
+- Built the naira cost model you can try on this page.
+
+### Full-Stack and Data Analyst Intern, CoLab Kaduna
+
+Jan 2022 to Jul 2022. Kaduna.
+
+- Built Power BI dashboards on workforce performance.
+- Compared how remote and in-person staff performed.
+- Designed a system for scheduling and sharing out tasks.
+
+Merged pull requests in other people's projects: https://github.com/search?q=author%3ANdifreke000+type%3Apr+is%3Amerged+-user%3ANdifreke000&type=pullrequests
+
+## Education
+
+BSc Computer Science, Kaduna State University, 2018 to 2023. Studied computer science, and worked as an intern at CoLab Kaduna during the degree.
+
+## Awards
+
+- Best Infrastructure Tooling, Buidlathon, for BlocRA
+- 2nd place, Viction Chain Hackathon
+- Bounty winner, Lagos Web3 Hackathon
+
+## Certificates
+
+- freeCodeCamp: Data Analysis with Python, Machine Learning with Python, Scientific Computing with Python, Data Visualization with D3
+- Great Learning Academy: SQL for Data Science, Data Visualization with Power BI, TensorFlow with Python
+
+## Projects
+
+### IT cost model
+
+Tools: Excel. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/excel/
+
+Shows whether moving off old IT systems saves money.
+
+- Problem: Leaders often compare software prices and miss costs such as diesel, cooling and staff time.
+- What I did: Built a workbook in naira with four linked sheets, about 160 formulas, 27 cost lines and 14 types of benefit.
+- Result: With the sample figures, digital costs ₦2,688 million over five years, against ₦4,665 million for staying put.
+- Limit: The figures are illustrative. Each company needs to enter its own.
+- Open on GitHub: https://github.com/Ndifreke000/IT-Cost-Benefit-Analysis-Model-for-Digital-Transformation
+- Try it on this page: https://ndifrekeekanem.github.io/#try
+
+### HR performance report
+
+Tools: Power BI. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/powerbi/
+
+Three pages on staffing, performance and wellbeing.
+
+- Problem: HR and senior managers needed one place to see headcount, performance and wellbeing.
+- What I did: Built a three-page report on staffing, absence, engagement, lateness and satisfaction.
+- Result: It shows that 60% of the 50 people were rated as performing badly, then lets managers explore what relates to satisfaction.
+- Limit: It is a case study. The links are not linear, so a simple regression could mislead, and the report says so.
+- Download on GitHub: https://github.com/Ndifreke000/hr-performance-powerbi
+
+### Airbnb prices
+
+Tools: Tableau. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/airbnb/
+
+What drives the price of a short stay.
+
+- Problem: Hosts need to know how size and area change what they can charge.
+- What I did: Built a Tableau dashboard with prices by bedroom and zipcode, a map and weekly revenue.
+- Result: Average price climbs from 96 for one bedroom to 585 for six.
+- Limit: Only five listings had six bedrooms, so that last average is shaky.
+- Open on GitHub: https://github.com/Ndifreke000/airbnb_tableau
+
+### Jobs and house prices
+
+Tools: Excel and Python. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/nigeria/
+
+Eight cities, ten years and one trap to avoid.
+
+- Problem: An overall trend can hide the opposite trend inside every group.
+- What I did: Built an Excel workbook and interactive charts covering eight Nigerian cities from 2015 to 2024.
+- Result: All cities together show prices falling as unemployment rises. Each city alone shows the opposite.
+- Limit: The data is synthetic, so this shows a method and not a finding about Nigeria.
+- Open on GitHub: https://github.com/Ndifreke000/Nigeria-Unemployment-vs-Housing-Prices-
+- Try it on this page: https://ndifrekeekanem.github.io/#try
+
+### ASUU strike sentiment
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/asuu/
+
+What 10,000 tweets said about the university strike.
+
+- Problem: The strike filled Twitter with opinions, far too many to read one by one.
+- What I did: Cleaned 10,000 tweets, labelled their sentiment with VADER, trained a support vector machine and grouped the tweets into five topics.
+- Result: The model matched the labels on 92% of 2,000 test tweets.
+- Limit: VADER made the labels, not people, and it was not designed for Nigerian English or Pidgin.
+- Open on GitHub: https://github.com/Ndifreke000/Sentiment-Analysis-of-students-during-ASUU-Strike-in-Nigeria
+
+### Book recommender
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/books/
+
+Finds your next book from what similar readers liked.
+
+- Problem: A list of popular books ignores what each reader enjoys.
+- What I did: Trained a nearest neighbours model on 49,136 ratings of 673 books, in Google Colab.
+- Result: A hidden favourite appeared in the top 10 for 13.7% of 604 readers, against 8.8% for a list of the most-rated books.
+- Limit: It cannot suggest new books that few people have rated. The brief came from a freeCodeCamp course.
+- Run it in Colab: https://colab.research.google.com/github/Ndifreke000/Portfolio_Projects/blob/main/Book_Recommendation_System_Report_and_ImplementationUsingKNN.ipynb
+- Try it on this page: https://ndifrekeekanem.github.io/#try
+
+### Fake news checker
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/news/
+
+Five models compared on 79,000 news articles.
+
+- Problem: False stories spread faster than people can check them.
+- What I did: Compared five models, from logistic regression to BERT, and put the smallest one behind a web app.
+- Result: BERT reached 90% accuracy. The small model in the app reaches 69.5% and is only 258 KB.
+- Limit: The small model is strict and marks many real articles as fake. It is a teaching tool, not a fact checker.
+- Open on GitHub: https://github.com/Ndifreke000/model-playground
+
+### Medical data report
+
+Tools: R. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/medical/
+
+Which factors matter most in patient data.
+
+- Problem: Missing values can hide which factors matter.
+- What I did: Filled the gaps with the MICE method in R, then ranked the variables with a random forest.
+- Result: Of four categories tested, only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none.
+- Limit: A link is not a cause. I share no files here, to protect patient privacy.
+
+### Viction retention
+
+Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/viction/
+
+Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
+
+- Problem: Transaction counts can look healthy even when most new users leave.
+- What I did: Wrote the queries behind a public 15-chart dashboard, including weekly retention, user growth and transaction size.
+- Result: 2nd place at the Viction Chain Hackathon.
+- Limit: One person can own many addresses, so addresses are not the same as people.
+- See the charts: https://ndifrekeekanem.github.io/#viction
+- Open the dashboard: https://dune.com/ndii/viction-dashboard-on-dune
+- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/victon
+
+### Art/Peace activity
+
+Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/artpeace/
+
+How an online pixel art game grew over three seasons.
+
+- Problem: The organisers and players of a pixel art game had no single place to see how it was growing.
+- What I did: Built a 38-chart Dune dashboard covering every season and each competition.
+- Result: It shows growth from 15,750 transactions in season 1 to more than 2.2 million in season 3.
+- Limit: Transactions include bots, so they are not a count of people.
+- Open the dashboard: https://dune.com/ndii/artpeace
+
+### Fake account finder
+
+Tools: Rust. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sybil/
+
+Spots one person hiding behind many wallets.
+
+- Problem: People open many wallets to collect the same reward again and again.
+- What I did: Wrote a Rust service that compares timing, funding and contracts, then groups wallets that behave alike.
+- Result: Each wallet gets a risk score, with the reasons behind it.
+- Limit: A high score is a reason to look closer, not proof of abuse.
+- Open on GitHub: https://github.com/Ndifreke000/protocol-sentinel
+
+### Sentinel-X
+
+Tools: TypeScript. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sentinel/
+
+A prototype for asking a blockchain questions in plain English.
+
+- Problem: Raw blockchain records mean little to people who do not write code.
+- What I did: Designed an explorer for the Celo network with an AI question box, using React, a Rust server and AI coding tools.
+- Result: The site and its dashboard screens are online, and the code is public.
+- Limit: It is a prototype. Its data server is switched off, so the numbers on the dashboard are samples.
+- Open the site: https://celo-insight-engine.vercel.app
+- Open on GitHub: https://github.com/Ndifreke000/celo-insight-engine
+
+### BlocRA
+
+Tools: Rust and TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/blocra/
+
+Blockchain analytics you can prove. Best Infrastructure Tooling, Buidlathon.
+
+- Problem: Project teams share usage numbers as screenshots that nobody can check.
+- What I did: Built a platform that reads every ledger into a database, then offers SQL, dashboards and signed reports. It has a web app, an API, an SDK and a command-line tool.
+- Result: It won Best Infrastructure Tooling at the Buidlathon, and it is live. Anyone can check that a report has not been changed.
+- Limit: It runs on free hosting, so the first load can take about a minute.
+- Open BlocRA: https://blocra-app.vercel.app
+- Open on GitHub: https://github.com/Blocra-HQ
+
+### EduChain
+
+Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/educhain/
+
+A learning platform designed for Northern Nigeria.
+
+- Problem: Many learners in Northern Nigeria have weak internet and few courses made for them.
+- What I did: Co-built a hackathon platform for managing courses, students and instructors, with AI quizzes and a design for offline lessons.
+- Result: A working demo site that anyone can open.
+- Limit: It is a hackathon demo. Offline saving is only simulated, a standard quiz appears when the AI does not answer, and the home page numbers are samples.
+- Open the site: https://v0-edu-chain-admin.vercel.app/
+- Open on GitHub: https://github.com/Ndifreke000/Edu-Chain-Hackerton
+
+### Xandeum Observer
+
+Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/xandeum/
+
+Watches the health of a storage network.
+
+- Problem: People who run storage nodes need to know when one is failing.
+- What I did: Built a dashboard for node health, performance and network status, with a Rust server that collects the data.
+- Result: The dashboard is online, and the code is public.
+- Limit: Its data server is not answering at the moment, so the page opens without node data.
+- Open the site: https://xandeum-observer.vercel.app
+- Open on GitHub: https://github.com/Ndifreke000/xandeum-observer
+
+### Kaduna AMR Watch
+
+Tools: SQL and Power BI. Type: Products. Page: https://ndifrekeekanem.github.io/projects/amr/
+
+A team project tracking antibiotic resistance.
+
+- Problem: Hospitals need to see which antibiotics are losing their effect.
+- What I did: Set up a team learning project with separate groups for Excel, SQL, Power BI and Python.
+- Result: So far the team has a cleaned practice workbook, a database design, tested access rules and a privacy checklist.
+- Limit: It is at an early stage and uses synthetic data. The dashboards and the Python analysis are still plans.
+- Open on GitHub: https://github.com/AMR-Playbook

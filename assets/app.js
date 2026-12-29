@@ -3,7 +3,6 @@ const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',root=doc
 const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
 const tip=$('tip'),show=(ev,t)=>{tip.textContent=t;tip.style.whiteSpace='pre-line';tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,ev.clientX+14))+'px';tip.style.top=Math.max(8,ev.clientY-tip.offsetHeight-12)+'px'},hide=()=>tip.style.display='none';
 const fmt=m=>m>=1000?'₦'+(m/1000).toFixed(m>=10000?1:2)+'bn':'₦'+Math.round(m)+'m',cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),pic=p=>`assets/${p.i}.webp`;
-$('prs').href=PRS;
 
 // The lamp switches between day and night
 const lamp=$('lamp'),flip=()=>{const d=$('desk'),off=!d.classList.contains('dark');d.classList.toggle('dark',off);d.querySelector('.night').classList.toggle('off',!off);d.querySelectorAll('.cone').forEach(c=>c.style.opacity=off?.62:'')};
@@ -12,9 +11,6 @@ lamp.onclick=flip;lamp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventD
 // My character looks toward the pointer
 if(!still&&matchMedia('(hover:hover)').matches)$('hero').addEventListener('pointermove',e=>{const r=$('me').getBoundingClientRect(),dy=(e.clientY-r.top-r.height*.35)/innerHeight;$('me').style.setProperty('--a',Math.max(-3,Math.min(3.5,dy*7)).toFixed(2))},{passive:true});
 $('wf').onclick=()=>$('fv').play().catch(()=>{});
-
-// Jobs and university
-$('jobs').innerHTML=JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${j[0]}<br>${j[3]}</p><div><h3>${j[1]}</h3><p>${j[2]}</p></div><ul>${j[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 // Excel: editable sheet with live totals
 const GN=Object.keys(SHEET);let data,tab='IT running';
@@ -85,9 +81,10 @@ const ppl=k=>{$('pe').setAttribute('aria-pressed',!k);$('pf').setAttribute('aria
 const floorDiv=(a,b)=>Math.floor(a/b);$('pe').onclick=()=>ppl(0);$('pf').onclick=()=>ppl(1);ppl(0);
 // Project details
 const CLIPS=['blocra','excel','viction','books','powerbi','asuu','educhain'];let at=0;const dlg=$('dlg'),open=k=>{at=(typeof k==='number'?k+PROJECTS.length:PROJECTS.findIndex(p=>p.k===k))%PROJECTS.length;const p=PROJECTS[at];$('di').innerHTML=CLIPS.includes(p.k)&&!slow&&!still?`<video src="assets/clips/${p.k}.mp4" poster="${pic(p)}" autoplay muted loop playsinline controls aria-label="Short clip of ${p.n}"></video>`:`<img src="${pic(p)}" alt="">`;$('dt').textContent=`${p.t}, ${p.c.toLowerCase()}`;$('dn').textContent=p.n;$('dd').innerHTML=[['Problem',p.p],['What I did',p.d],['Result',p.r],['Limit',p.x]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('dl').innerHTML=p.l.map((l,i)=>`<a class="btn ${i?'':'on'}" href="${l[1]}">${l[0]}</a>`).join('');$('dl').querySelectorAll('[href^="#"]').forEach(a=>a.addEventListener('click',()=>dlg.close()));if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
-$('dp').onclick=()=>open(at-1);$('dx').onclick=()=>open(at+1);$('dc').onclick=()=>dlg.close();dlg.onclose=()=>$('di').replaceChildren();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+$('dp').onclick=()=>open(at-1);$('dx').onclick=()=>open(at+1);$('dc').onclick=()=>dlg.close();dlg.onclose=()=>$('di').replaceChildren();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();open(b.dataset.open)}});
 
 
+// Names, sheets and jobs are written into index.html by build.js, so they can be read without JavaScript
 // Lead projects: the preview follows the name you point at
 const LEAD=CLIPS.map(k=>PROJECTS.find(p=>p.k===k)),wl=$('wl');let cur=-1;
 const peek=i=>{if(i===cur)return;cur=i;const p=LEAD[i];[...wl.children].forEach((b,j)=>b.classList.toggle('on',j===i));$('pv').innerHTML=(slow?'':`<div class="im"><img src="${pic(p)}" alt="Screenshot of ${p.n}">${still?'':`<video src="assets/clips/${p.k}.mp4" muted loop playsinline preload="none" aria-label="Short clip of ${p.n}"></video><button type="button">Pause</button>`}</div>`)+`<p class="tool">${p.t}</p><p><strong>${p.s}</strong></p><p>${p.r}</p>`;
@@ -95,11 +92,10 @@ const peek=i=>{if(i===cur)return;cur=i;const p=LEAD[i];[...wl.children].forEach(
 // Clips play only while the preview is on screen
 let held=false,seen=false;const run=()=>{const v=$('pv').querySelector('video');if(v&&!held)seen?v.play().catch(()=>{}):v.pause()};
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe($('pv'));
-wl.innerHTML=LEAD.map(p=>`<button data-open="${p.k}">${p.n}</button>`).join('');[...wl.children].forEach((b,i)=>{b.onpointerenter=b.onfocus=()=>peek(i)});peek(0);
+[...wl.children].forEach((b,i)=>{b.onpointerenter=b.onfocus=()=>peek(i)});peek(0);
 
 // Sixteen loose sheets that sort themselves into four groups as you scroll
 const CT=['Dashboards','Machine learning','Blockchain','Products'],deck=$('deck'),N=PROJECTS.length,rnd=(i,s)=>{const x=Math.sin(i*91.7+s*47.3)*9999;return x-Math.floor(x)};
-deck.innerHTML=CT.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=>`<button class="c" data-open="${p.k}"><small>${p.t}</small><b>${p.n}</b><span>${p.s.match(/^.*?\.(?= |$)/)?.[0]||p.s}</span></button>`).join('');
 const labs=[...deck.querySelectorAll('.gl')],cards=[...deck.querySelectorAll('.c')];let DW,DH,w,h,mob,P0=-1,ph=-1;const wk=$('sort');
 const lay=()=>{mob=innerWidth<760;DW=deck.clientWidth;DH=still?Math.max(520,deck.clientHeight):deck.clientHeight;if(still)deck.style.minHeight='560px';const co=mob?2:4;w=DW/co-(mob?8:16);h=mob?(DH-70)/8-6:Math.min(170,(DH-44)/4-10);deck.style.setProperty('--w',w+'px');deck.style.setProperty('--h',h+'px')};
 const place=p=>{for(let i=0;i<N;i++){const c=CT.indexOf(PROJECTS[i].c),k=PROJECTS.slice(0,i).filter(q=>q.c===PROJECTS[i].c).length,e=ease(cl((p-.12-i/N*.3)/.42)),mx=(i*5%16)/15*(DW-w),my=rnd(i,2)*(DH-h-10),mr=(rnd(i,3)-.5)*44,bx=mob?c%2:c,by=mob?(c<2?0:DH/2):0,sx=bx*(DW/(mob?2:4)),sy=by+(mob?28:44)+k*(h+(mob?6:10));
