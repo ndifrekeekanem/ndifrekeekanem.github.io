@@ -7,8 +7,8 @@ const AWARDS=['Best Infrastructure Tooling, Buidlathon, for BlocRA','2nd place, 
 const CERTS=[['freeCodeCamp',['Data Analysis with Python','Machine Learning with Python','Scientific Computing with Python','Data Visualization with D3']],['Great Learning Academy',['SQL for Data Science','Data Visualization with Power BI','TensorFlow with Python']]];
 const SKILLS=['Python','SQL','R','Excel','Power BI','Tableau','Machine learning','Data analysis','Data visualization','Dune Analytics','On-chain analysis','Rust','TypeScript','FastAPI'];
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/ndifreke-ekanem3101/'],['GitHub','https://github.com/Ndifreke000'],['Dune','https://dune.com/ndii'],['X','https://x.com/ndii_ekanem']];
-const SEEK='I am open to data analyst, analytics engineering and data engineering roles, remote or in Abuja.';
-const ABOUT='Ndifreke Ekanem is a data scientist, data analyst and instructor in Abuja, Nigeria, who builds dashboards, machine learning models, SQL analysis and data products. Open to work, remote or in Abuja.';
+const SEEK='I am open to data analyst, analytics engineering and data engineering roles, including remote.';
+const ABOUT='Ndifreke Ekanem is a data scientist, data analyst and instructor who builds dashboards, machine learning models, SQL analysis and data products. Open to work, including remote.';
 
 const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;
@@ -19,7 +19,7 @@ const save=(f,s)=>{fs.mkdirSync(require('path').dirname(f),{recursive:true});fs.
 
 // Structured data about me, shared by every page
 const ME={'@type':'Person','@id':U+'/#me',name:'Ndifreke Ekanem',url:U+'/',image:U+'/assets/meet.jpg',description:ABOUT,jobTitle:['Data Scientist','Data Analyst','Instructor'],
-  address:{'@type':'PostalAddress',addressLocality:'Abuja',addressCountry:'NG'},worksFor:{'@type':'Organization',name:JOBS[0][1]},alumniOf:{'@type':'CollegeOrUniversity',name:'Kaduna State University'},
+  worksFor:{'@type':'Organization',name:JOBS[0][1]},alumniOf:{'@type':'CollegeOrUniversity',name:'Kaduna State University'},
   knowsAbout:SKILLS,award:AWARDS,hasCredential:CERTS.flatMap(([o,c])=>c.map(name=>({'@type':'EducationalOccupationalCredential',name,credentialCategory:'certificate',recognizedBy:{'@type':'Organization',name:o}}))),
   seeks:{'@type':'Demand',name:'Data analyst, analytics engineering or data engineering role',description:SEEK},sameAs:LINKS.map(l=>l[1])};
 const SITE={'@type':'WebSite','@id':U+'/#site',url:U+'/',name:'Ndifreke Ekanem',inLanguage:'en',author:{'@id':U+'/#me'}};
@@ -32,7 +32,7 @@ fill('ld',ld({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','
   {'@type':'VideoObject',name:'Meet Ndifreke Ekanem in 50 seconds',description:'An animated introduction to Ndifreke Ekanem: past projects and the roles of interest.',thumbnailUrl:U+'/assets/meet.jpg',contentUrl:U+'/assets/meet.mp4',uploadDate:'2026-12-29T12:33:47+01:00',duration:'PT51S'}]}));
 fill('wl',LEAD.map(k=>PROJECTS.find(p=>p.k===k)).map(p=>`<a href="projects/${p.k}/" data-open="${p.k}">${h(p.n)}</a>`).join(''));
 fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=>`<a class="c" href="projects/${p.k}/" data-open="${p.k}"><small>${h(p.t)}</small><b>${h(p.n)}</b><span>${h(first(p))}</span></a>`).join(''));
-fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}<br>${h(j[3])}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
+fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'+h(j[3]):''}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
 save('index.html',s);
 
 // Project pages
@@ -103,7 +103,7 @@ ${SKILLS.join(', ')}
 
 ## Experience
 
-${JOBS.filter(j=>!j[5]).map(j=>`### ${j[2]}, ${j[1]}\n\n${j[0]}. ${j[3]}.\n\n${j[4].map(x=>'- '+x).join('\n')}`).join('\n\n')}
+${JOBS.filter(j=>!j[5]).map(j=>`### ${j[2]}, ${j[1]}\n\n${j[0]}.${j[3]?' '+j[3]+'.':''}\n\n${j[4].map(x=>'- '+x).join('\n')}`).join('\n\n')}
 
 Merged pull requests in other people's projects: ${PRS}
 
