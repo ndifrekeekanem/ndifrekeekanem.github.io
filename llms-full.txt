@@ -272,12 +272,12 @@ Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/pr
 Finds your next book from what similar readers liked.
 
 - Problem: A list of popular books ignores what each reader enjoys.
-- What I did: Trained a nearest neighbours model on 49,136 ratings of 673 books, in Google Colab.
-- Result: A hidden favourite appeared in the top 10 for 13.7% of 604 readers, against 8.8% for a list of the most-rated books.
+- What I did: Trained a nearest neighbours model on 12,425 reader scores for 673 books, in Google Colab.
+- Result: I hid one favourite from each reader. It came back in the top 10 for 13% of them, against 7% for a list of the most-rated books.
 - Limit: It cannot suggest new books that few people have rated. The brief came from a freeCodeCamp course.
-- Data: The Book-Crossings ratings. I kept readers with at least 200 ratings and books with at least 100, which left 49,136 ratings of 673 books.
-- Steps: Built a table with one row for each book and one column for each reader. Measured how alike two books are by comparing who rated them and how highly. For any book, returned the closest matches. Hid one favourite from each of 604 readers, retrained, and checked whether it came back in their top 10.
-- What it shows: The hidden favourite came back for 13.7% of readers. A plain list of the most-rated books managed 8.8%, and guessing would manage about 1.5%. Books in a series find each other first, which is right but not very surprising.
+- Data: The Book-Crossings ratings. I kept readers with at least 200 ratings and books with at least 100, which left 673 books. Only 12,425 of the 49,136 records have a score. The rest only say that a reader had the book.
+- Steps: Built a table with one row for each book and one column for each reader. Measured how alike two books are by comparing who rated them and how highly. For any book, returned the closest matches. Hid one favourite from each of 604 readers, retrained, and checked whether it came back in their top 10. I did this 20 times with different books.
+- What it shows: The hidden favourite came back for 13.0% of readers on average, and between 10.4% and 16.2% from one test to the next. A plain list of the most-rated books managed 6.9%, and guessing would manage about 1.5%. Books in a series find each other first, which is right but not very surprising.
 - Run it in Colab: https://colab.research.google.com/github/Ndifreke000/Portfolio_Projects/blob/main/Book_Recommendation_System_Report_and_ImplementationUsingKNN.ipynb
 
 ### Odd transaction finder
