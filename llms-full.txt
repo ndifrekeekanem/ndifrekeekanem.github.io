@@ -376,11 +376,11 @@ Tools: Tableau. Type: Dashboards. Page: https://ndifrekeekanem.github.io/project
 What drives the price of a short stay.
 
 - Problem: Hosts need to know how size and area change what they can charge.
-- What I did: Built a Tableau dashboard with prices by bedroom and zipcode, a map and weekly revenue.
+- What I did: Built a Tableau dashboard with prices by bedroom and zipcode, a map and weekly asking prices.
 - Result: Average price climbs from 96 for one bedroom to 585 for six.
 - Limit: Only five listings had six bedrooms, so that last average is shaky.
-- Data: One year of short-stay listings, with bedrooms, zipcode, price and revenue.
-- Steps: Worked out the average price for each number of bedrooms. Compared zipcodes in a chart and on a map. Followed revenue week by week through the year. Counted the listings behind each average, so that thin ones are easy to spot.
+- Data: Short-stay listings in Seattle and their calendar for 2016, with bedrooms, zipcode and price.
+- Steps: Worked out the average price for each number of bedrooms. Compared zipcodes in a chart and on a map. Added up asking prices week by week through the year. This is not money earned. Counted the listings behind each average, so that thin ones are easy to spot.
 - What it shows: Each extra bedroom adds between 66 and 135 to the average price. Six bedrooms average 585, but only five listings are behind that number. There are 206 listings with three bedrooms, so that average, 250, is much safer to use.
 - Open on GitHub: https://github.com/Ndifreke000/airbnb_tableau
 
