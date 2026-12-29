@@ -183,7 +183,7 @@ Spots one person hiding behind many wallets.
 - Result: Each wallet gets a risk score, with the reasons behind it.
 - Limit: A high score is a reason to look closer, not proof of abuse.
 - Data: Wallet activity on the Linea network. It can be loaded from a Dune export, a CSV file or directly from the chain.
-- Steps: Work out seven signals for each wallet, such as how regular its timing is, who funded it and which contracts it uses. Draw a graph that links wallets sharing a funder or behaviour, then find the groups. Compare each wallet with all the others to see how unusual it is. Combine the three into one score from 0 to 100: 40% unusual behaviour, 30% group and 30% warning signs. Return the score with its top three reasons in plain English.
+- Steps: Work out seven signals for each wallet, such as how regular its timing is, who funded it and which contracts it uses. Draw a graph that links wallets sharing a funder or behaviour, then find the groups. Compare each wallet with all the others to see how unusual it is, counting only the suspicious direction. Combine the three into one score from 0 to 100: 40% unusual behaviour, 30% group and 30% warning signs. Return the score with its top three reasons in plain English.
 - What it shows: Shared funding is the heaviest warning sign in the score. A score of 70 or more counts as high risk, and 40 or more as medium. The reasons matter as much as the score. Nobody should be blocked by a number they cannot question.
 - Open on GitHub: https://github.com/Ndifreke000/protocol-sentinel
 
