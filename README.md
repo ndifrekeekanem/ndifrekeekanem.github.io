@@ -8,7 +8,7 @@ My personal site: selected work, sixteen projects that sort themselves as you sc
 python3 -m http.server 8765
 ```
 
-Then open http://127.0.0.1:8765. The live site is https://ndifreke000.github.io.
+Then open http://127.0.0.1:8765. The live site is https://ndifrekeekanem.github.io.
 
 ## Files
 
