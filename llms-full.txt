@@ -1,13 +1,13 @@
 # Ndifreke Ekanem
 
-Ndifreke Ekanem is a data scientist, data analyst and instructor who builds dashboards, machine learning models, SQL analysis and data products. Open to work, including remote.
+Ndifreke Ekanem is a data engineer who builds pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
 
 Website: https://ndifrekeekanem.github.io/
 Updated: 2026-12-29
 
 ## Looking for
 
-I am open to data analyst, analytics engineering and data engineering roles, including remote.
+I am open to data engineering, analytics engineering and data analyst roles, including remote.
 
 ## Contact
 
@@ -19,17 +19,17 @@ I am open to data analyst, analytics engineering and data engineering roles, inc
 
 ## Skills
 
-Python, SQL, R, Excel, Power BI, Tableau, Machine learning, Data analysis, Data visualization, Dune Analytics, On-chain analysis, Rust, TypeScript, FastAPI
+Data engineering, Data pipelines, SQL, Python, Rust, TypeScript, On-chain data, Payment data, Dune Analytics, FastAPI, Data analysis, Machine learning, R, Excel, Power BI, Tableau
 
 ## Experience
 
 ### Data Scientist, On-Chain Analyst and Instructor, The Buidl (Dune Africa)
 
-Apr 2025 to now.
+Apr 2025 to Sep 2026.
 
-- Co-founded Dune Africa, which teaches people to analyse blockchain data with SQL and Python.
-- Lead dashboard projects such as Sonic, EKUBO and Art/Peace.
-- Write research reports for early-stage teams and mentor new analysts.
+- Co-founded Dune Africa to teach people to analyse blockchain data with SQL and Python.
+- Led dashboard projects such as Sonic, EKUBO and Art/Peace.
+- Wrote research reports for early-stage teams and mentored new analysts.
 
 ### Open Source Contributor, Open source
 
@@ -75,7 +75,7 @@ Merged pull requests in other people's projects: https://github.com/search?q=aut
 
 ## Education
 
-BSc Computer Science, Kaduna State University, 2018 to 2023. Studied computer science, and worked as an intern at CoLab Kaduna during the degree.
+BSc Computer Science, Kaduna State University, 2019 to 2023. Studied computer science, and worked as an intern at CoLab Kaduna during the degree.
 
 ## Awards
 
@@ -90,155 +90,6 @@ BSc Computer Science, Kaduna State University, 2018 to 2023. Studied computer sc
 
 ## Projects
 
-### IT cost model
-
-Tools: Excel. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/excel/
-
-Shows whether moving off old IT systems saves money.
-
-- Problem: Leaders often compare software prices and miss costs such as diesel, cooling and staff time.
-- What I did: Built a workbook in naira with four linked sheets, about 160 formulas, 27 cost lines and 14 types of benefit.
-- Result: With the sample figures, digital costs ₦2,688 million over five years, against ₦4,665 million for staying put.
-- Limit: The figures are illustrative. Each company needs to enter its own.
-- Open on GitHub: https://github.com/Ndifreke000/IT-Cost-Benefit-Analysis-Model-for-Digital-Transformation
-- Try it on this page: https://ndifrekeekanem.github.io/#try
-
-### HR performance report
-
-Tools: Power BI. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/powerbi/
-
-Three pages on staffing, performance and wellbeing.
-
-- Problem: HR and senior managers needed one place to see headcount, performance and wellbeing.
-- What I did: Built a three-page report on staffing, absence, engagement, lateness and satisfaction.
-- Result: It shows that 60% of the 50 people were rated as performing badly, then lets managers explore what relates to satisfaction.
-- Limit: It is a case study. The links are not linear, so a simple regression could mislead, and the report says so.
-- Download on GitHub: https://github.com/Ndifreke000/hr-performance-powerbi
-
-### Airbnb prices
-
-Tools: Tableau. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/airbnb/
-
-What drives the price of a short stay.
-
-- Problem: Hosts need to know how size and area change what they can charge.
-- What I did: Built a Tableau dashboard with prices by bedroom and zipcode, a map and weekly revenue.
-- Result: Average price climbs from 96 for one bedroom to 585 for six.
-- Limit: Only five listings had six bedrooms, so that last average is shaky.
-- Open on GitHub: https://github.com/Ndifreke000/airbnb_tableau
-
-### Jobs and house prices
-
-Tools: Excel and Python. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/nigeria/
-
-Eight cities, ten years and one trap to avoid.
-
-- Problem: An overall trend can hide the opposite trend inside every group.
-- What I did: Built an Excel workbook and interactive charts covering eight Nigerian cities from 2015 to 2024.
-- Result: All cities together show prices falling as unemployment rises. Each city alone shows the opposite.
-- Limit: The data is synthetic, so this shows a method and not a finding about Nigeria.
-- Open on GitHub: https://github.com/Ndifreke000/Nigeria-Unemployment-vs-Housing-Prices-
-- Try it on this page: https://ndifrekeekanem.github.io/#try
-
-### ASUU strike sentiment
-
-Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/asuu/
-
-What 10,000 tweets said about the university strike.
-
-- Problem: The strike filled Twitter with opinions, far too many to read one by one.
-- What I did: Cleaned 10,000 tweets, labelled their sentiment with VADER, trained a support vector machine and grouped the tweets into five topics.
-- Result: The model matched the labels on 92% of 2,000 test tweets.
-- Limit: VADER made the labels, not people, and it was not designed for Nigerian English or Pidgin.
-- Open on GitHub: https://github.com/Ndifreke000/Sentiment-Analysis-of-students-during-ASUU-Strike-in-Nigeria
-
-### Book recommender
-
-Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/books/
-
-Finds your next book from what similar readers liked.
-
-- Problem: A list of popular books ignores what each reader enjoys.
-- What I did: Trained a nearest neighbours model on 49,136 ratings of 673 books, in Google Colab.
-- Result: A hidden favourite appeared in the top 10 for 13.7% of 604 readers, against 8.8% for a list of the most-rated books.
-- Limit: It cannot suggest new books that few people have rated. The brief came from a freeCodeCamp course.
-- Run it in Colab: https://colab.research.google.com/github/Ndifreke000/Portfolio_Projects/blob/main/Book_Recommendation_System_Report_and_ImplementationUsingKNN.ipynb
-- Try it on this page: https://ndifrekeekanem.github.io/#try
-
-### Fake news checker
-
-Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/news/
-
-Five models compared on 79,000 news articles.
-
-- Problem: False stories spread faster than people can check them.
-- What I did: Compared five models, from logistic regression to BERT, and put the smallest one behind a web app.
-- Result: BERT reached 90% accuracy. The small model in the app reaches 69.5% and is only 258 KB.
-- Limit: The small model is strict and marks many real articles as fake. It is a teaching tool, not a fact checker.
-- Open on GitHub: https://github.com/Ndifreke000/model-playground
-
-### Medical data report
-
-Tools: R. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/medical/
-
-Which factors matter most in patient data.
-
-- Problem: Missing values can hide which factors matter.
-- What I did: Filled the gaps with the MICE method in R, then ranked the variables with a random forest.
-- Result: Of four categories tested, only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none.
-- Limit: A link is not a cause. I share no files here, to protect patient privacy.
-
-### Viction retention
-
-Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/viction/
-
-Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
-
-- Problem: Transaction counts can look healthy even when most new users leave.
-- What I did: Wrote the queries behind a public 15-chart dashboard, including weekly retention, user growth and transaction size.
-- Result: 2nd place at the Viction Chain Hackathon.
-- Limit: One person can own many addresses, so addresses are not the same as people.
-- See the charts: https://ndifrekeekanem.github.io/#viction
-- Open the dashboard: https://dune.com/ndii/viction-dashboard-on-dune
-- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/victon
-
-### Art/Peace activity
-
-Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/artpeace/
-
-How an online pixel art game grew over three seasons.
-
-- Problem: The organisers and players of a pixel art game had no single place to see how it was growing.
-- What I did: Built a 38-chart Dune dashboard covering every season and each competition.
-- Result: It shows growth from 15,750 transactions in season 1 to more than 2.2 million in season 3.
-- Limit: Transactions include bots, so they are not a count of people.
-- Open the dashboard: https://dune.com/ndii/artpeace
-
-### Fake account finder
-
-Tools: Rust. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sybil/
-
-Spots one person hiding behind many wallets.
-
-- Problem: People open many wallets to collect the same reward again and again.
-- What I did: Wrote a Rust service that compares timing, funding and contracts, then groups wallets that behave alike.
-- Result: Each wallet gets a risk score, with the reasons behind it.
-- Limit: A high score is a reason to look closer, not proof of abuse.
-- Open on GitHub: https://github.com/Ndifreke000/protocol-sentinel
-
-### Sentinel-X
-
-Tools: TypeScript. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sentinel/
-
-A prototype for asking a blockchain questions in plain English.
-
-- Problem: Raw blockchain records mean little to people who do not write code.
-- What I did: Designed an explorer for the Celo network with an AI question box, using React, a Rust server and AI coding tools.
-- Result: The site and its dashboard screens are online, and the code is public.
-- Limit: It is a prototype. Its data server is switched off, so the numbers on the dashboard are samples.
-- Open the site: https://celo-insight-engine.vercel.app
-- Open on GitHub: https://github.com/Ndifreke000/celo-insight-engine
-
 ### BlocRA
 
 Tools: Rust and TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/blocra/
@@ -248,9 +99,31 @@ Blockchain analytics you can prove. Best Infrastructure Tooling, Buidlathon.
 - Problem: Project teams share usage numbers as screenshots that nobody can check.
 - What I did: Built a platform that reads every ledger into a database, then offers SQL, dashboards and signed reports. It has a web app, an API, an SDK and a command-line tool.
 - Result: It won Best Infrastructure Tooling at the Buidlathon, and it is live. Anyone can check that a report has not been changed.
+- Stored: 31,048 Stellar ledgers on 29 December 2026, after about 45 hours of collecting. Each one keeps its transactions, operations and contract events.
+- Query time: On the live server, reading the newest ledgers or counting events by name took about 1 millisecond. Hourly totals across every stored ledger took about 0.2 seconds. The slowest everyday query, ranking contracts by use, took up to 2 seconds. Queries are stopped at 10 seconds, and a scan of one hour of single operations hit that limit.
+- After a stop: It checks every 3 seconds, starts again from the last ledger it stored and fetches six at a time to catch up.
+- Missed data: If it falls more than 120 ledgers behind, it skips to the newest 120 and records the gap instead of guessing. At the time of the count, 986 of 32,034 ledgers (3.1%) had been skipped, and reports show that coverage.
 - Limit: It runs on free hosting, so the first load can take about a minute.
+- Data: Stellar closes a new ledger every few seconds. BlocRA keeps each one with its transactions, operations and contract events. The copy I measured started on 27 December 2026.
+- Steps: A Rust collector checks for new ledgers every 3 seconds and fetches six at a time. Each ledger is stored with its transactions and operations. If the event service fails, the ledger is still kept and the missing events are recorded. People query the data with SQL in the web app, build dashboards from the answers and pull a report on any contract. Each report is signed with Ed25519 over its exact bytes, so changing one digit breaks the signature.
+- What it shows: In the hours I sampled on 27 and 28 December, the network handled between 142,000 and 234,000 transactions an hour, and between 16% and 44% of them failed. Counting single operations over a long period is the slow part. Hourly and daily summaries answer the same questions in a fraction of a second.
 - Open BlocRA: https://blocra-app.vercel.app
 - Open on GitHub: https://github.com/Blocra-HQ
+
+### Stellar Insights
+
+Tools: Rust and TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/stellar/
+
+Tells payout apps whether a payment route is healthy enough to pay on right now.
+
+- Problem: A payout app can send money down a route that has just started failing, and only find out afterwards.
+- What I did: Built a Rust API that checks a Stellar payment corridor before the money moves: success rate, liquidity, number of recent payments and a health score. It comes with a Next.js app and TypeScript and Python SDKs.
+- Result: One request returns proceed, caution, hold or unknown, with the reason for each check and up to three other routes. The code is open source.
+- Limit: It judges recent payments, so it cannot promise that the next one will succeed. It leaves speed out of the decision, because that is not measured from settlement data yet.
+- Data: Recent payments on each corridor, which is a pair of currencies on the Stellar network, and the money available to swap between them.
+- Steps: Score each corridor from 0 to 100: success rate counts for 35%, speed 20%, liquidity 20%, steady volume 15% and activity 10%. Before a payment, check four things: success rate, the size of the payment against the money available, how many recent payments there are, and the score. Turn the checks into one answer. Any failure means hold, any warning means caution, and otherwise proceed. If the answer is not a clear yes, rank up to three other routes to the same currency.
+- What it shows: Fewer than 20 recent payments always gives a warning, because a perfect record over three payments proves very little. A sudden drop in the last 30 minutes is checked separately, so a good weekly average cannot hide a problem that has just started. 226 people have forked the code.
+- Open on GitHub: https://github.com/Ndifreke000/stellar-insights
 
 ### EduChain
 
@@ -262,6 +135,9 @@ A learning platform designed for Northern Nigeria.
 - What I did: Co-built a hackathon platform for managing courses, students and instructors, with AI quizzes and a design for offline lessons.
 - Result: A working demo site that anyone can open.
 - Limit: It is a hackathon demo. Offline saving is only simulated, a standard quiz appears when the AI does not answer, and the home page numbers are samples.
+- Data: Courses, students, instructors and quiz questions. The numbers on the home page are samples.
+- Steps: Built an admin site where staff add courses, students and instructors. Connected an AI model that writes quiz questions, with a standard quiz ready if it does not answer. Designed the lessons and notices for people whose connection comes and goes. Planned the content in English and Hausa.
+- What it shows: When the connection drops, the site says so and points learners to the courses they have already downloaded. Offline saving still has to be built for real. In the hackathon version it is only imitated.
 - Open the site: https://v0-edu-chain-admin.vercel.app/
 - Open on GitHub: https://github.com/Ndifreke000/Edu-Chain-Hackerton
 
@@ -275,6 +151,9 @@ Watches the health of a storage network.
 - What I did: Built a dashboard for node health, performance and network status, with a Rust server that collects the data.
 - Result: The dashboard is online, and the code is public.
 - Limit: Its data server is not answering at the moment, so the page opens without node data.
+- Data: Each storage node reports whether it is up, how fast it answers and how much space it has.
+- Steps: A Rust server finds the nodes and collects their numbers. Each node gets a health score that weighs how often it is up, how steady it is and how quickly it answers. Rules turn the scores into alerts: a node that goes offline, or one that is more than 2.5 times slower than average. The dashboard lets operators search, filter and compare nodes, and estimate their earnings.
+- What it shows: Comparing a node with the network average works better than a fixed limit, because it still works when the whole network slows down.
 - Open the site: https://xandeum-observer.vercel.app
 - Open on GitHub: https://github.com/Ndifreke000/xandeum-observer
 
@@ -288,4 +167,234 @@ A team project tracking antibiotic resistance.
 - What I did: Set up a team learning project with separate groups for Excel, SQL, Power BI and Python.
 - Result: So far the team has a cleaned practice workbook, a database design, tested access rules and a privacy checklist.
 - Limit: It is at an early stage and uses synthetic data. The dashboards and the Python analysis are still plans.
+- Data: A practice workbook with synthetic laboratory results. No patient data is used.
+- Steps: Split the team into groups for Excel, SQL, Power BI and Python, each with its own repository and tasks. Cleaned the practice workbook so that every group starts from the same data. Designed the database and tested who can read what. Wrote a privacy checklist that must be met before any real data is used.
+- What it shows: The table to aim for is one that doctors already know: for each germ and antibiotic, the share of samples that the drug still works on.
 - Open on GitHub: https://github.com/AMR-Playbook
+
+### Fake account finder
+
+Tools: Rust. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sybil/
+
+Spots one person hiding behind many wallets.
+
+- Problem: People open many wallets to collect the same reward again and again.
+- What I did: Wrote a Rust service that compares timing, funding and contracts, then groups wallets that behave alike.
+- Result: Each wallet gets a risk score, with the reasons behind it.
+- Limit: A high score is a reason to look closer, not proof of abuse.
+- Data: Wallet activity on the Linea network. It can be loaded from a Dune export, a CSV file or directly from the chain.
+- Steps: Work out seven signals for each wallet, such as how regular its timing is, who funded it and which contracts it uses. Draw a graph that links wallets sharing a funder or behaviour, then find the groups. Compare each wallet with all the others to see how unusual it is. Combine the three into one score from 0 to 100: 40% unusual behaviour, 30% group and 30% warning signs. Return the score with its top three reasons in plain English.
+- What it shows: Shared funding is the heaviest warning sign in the score. A score of 70 or more counts as high risk, and 40 or more as medium. The reasons matter as much as the score. Nobody should be blocked by a number they cannot question.
+- Open on GitHub: https://github.com/Ndifreke000/protocol-sentinel
+
+### Viction retention
+
+Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/viction/
+
+Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
+
+- Problem: Transaction counts can look healthy even when most new users leave.
+- What I did: Wrote the queries behind a public 15-chart dashboard, including weekly retention, user growth and transaction size.
+- Result: 2nd place at the Viction Chain Hackathon.
+- Limit: One person can own many addresses, so addresses are not the same as people.
+- Data: Public transactions on the Viction chain from November 2024 to January 2025, read through Dune.
+- Steps: Started with overall health: transactions, active addresses and contracts in use. Counted new addresses each week. Grouped addresses by the week they arrived, then measured how many came back in each later week. Looked at transaction sizes, the most active addresses and the busiest hours.
+- What it shows: Active addresses peaked at 90,689 in the week of 18 November. Contract use jumped in the week of 6 January. No hour strayed more than 17% from its usual level on the day I checked. The biggest gap was 14:00 UTC, at 16.3% below.
+- Open the dashboard: https://dune.com/ndii/viction-dashboard-on-dune
+- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/victon
+
+### Starknet activity
+
+Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/flow/
+
+Shows whether a busy day is real growth or just a spike.
+
+- Problem: Daily totals jump around, so one busy day is easily mistaken for growth.
+- What I did: Wrote the queries behind a public Dune dashboard: transactions per block, moving averages, the busiest addresses and contract upgrades.
+- Result: Anyone can open the dashboard and see each day beside its three-day average and its change from the day before.
+- Limit: It looks only at the last 7 to 30 days, so it cannot show long trends.
+- Data: Starknet tables on Dune: blocks, transactions, calls and events. The queries look at the last 7 or 30 days.
+- Steps: Average transactions per block for each day, with a three-day moving average and the change from the day before. Each address and its share of the day, to see whether a few addresses make most of the traffic. The most used types of call, with their average, peak and lowest day. Contracts that announced an upgrade, and when they last did it.
+- What it shows: One busy day can look like growth. Putting the three-day average beside it shows whether the rise lasts. Showing each address as a share of the day makes heavy users stand out in a way that totals do not.
+- Open the dashboard: https://dune.com/ndii/token-flow-analyzer-monitoring-starknet-transfer-patterns
+- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation
+
+### Art/Peace activity
+
+Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/artpeace/
+
+How an online pixel art game grew over three seasons.
+
+- Problem: The organisers and players of a pixel art game had no single place to see how it was growing.
+- What I did: Built a 38-chart Dune dashboard covering every season and each competition.
+- Result: It shows growth from 15,750 transactions in season 1 to more than 2.2 million in season 3.
+- Limit: Transactions include bots, so they are not a count of people.
+- Data: Transactions sent to the Art/Peace game contracts on Starknet, read through Dune.
+- Steps: Counted transactions and players for each day, season and competition. Put 38 charts on one public page, covering every season and each competition.
+- What it shows: Activity grew from 15,750 transactions in season 1 to more than 2.2 million in season 3. Part of that growth is automated, so the dashboard should be read as activity and not as a number of people.
+- Open the dashboard: https://dune.com/ndii/artpeace
+
+### Sentinel-X
+
+Tools: TypeScript. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sentinel/
+
+A prototype for asking a blockchain questions in plain English.
+
+- Problem: Raw blockchain records mean little to people who do not write code.
+- What I did: Designed an explorer for the Celo network with an AI question box, using React, a Rust server and AI coding tools.
+- Result: The site and its dashboard screens are online, and the code is public.
+- Limit: It is a prototype. Its data server is switched off, so the numbers on the dashboard are samples.
+- Data: Blocks and transactions from the Celo network: block number, sender, receiver, value and fee.
+- Steps: Designed an explorer for blocks and transactions. Added a question box that passes the question and the matching records to a language model. Added pages for contracts, security and prices. Wrote the server in Rust and the site in React, with help from AI coding tools.
+- What it shows: An answer is only as good as the records behind it. That is why the demo above shows the matching rows beside the answer.
+- Open the site: https://celo-insight-engine.vercel.app
+- Open on GitHub: https://github.com/Ndifreke000/celo-insight-engine
+
+### ASUU strike sentiment
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/asuu/
+
+What 10,000 tweets said about the university strike.
+
+- Problem: The strike filled Twitter with opinions, far too many to read one by one.
+- What I did: Cleaned 10,000 tweets, labelled their sentiment with VADER, trained a support vector machine and grouped the tweets into five topics.
+- Result: The model matched the labels on 92% of 2,000 test tweets.
+- Limit: VADER made the labels, not people, and it was not designed for Nigerian English or Pidgin.
+- Data: 10,000 tweets about the ASUU university strike. The site never shows a tweet or a username.
+- Steps: Cleaned the text: lower case, no links, no common words, and only words of 4 to 25 letters. Labelled each tweet with VADER, a word list that scores mood from -1 to 1. Turned the words into numbers with TF-IDF and trained a support vector machine on 8,000 tweets. Tested it on the other 2,000. Grouped all the tweets into five topics.
+- What it shows: Of the 2,000 test tweets, 1,070 were negative, 544 positive and 386 neutral. The strike and money sat in the same topic, close to words about students and school. Exams, results and admission formed a topic of their own.
+- Open on GitHub: https://github.com/Ndifreke000/Sentiment-Analysis-of-students-during-ASUU-Strike-in-Nigeria
+
+### Book recommender
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/books/
+
+Finds your next book from what similar readers liked.
+
+- Problem: A list of popular books ignores what each reader enjoys.
+- What I did: Trained a nearest neighbours model on 49,136 ratings of 673 books, in Google Colab.
+- Result: A hidden favourite appeared in the top 10 for 13.7% of 604 readers, against 8.8% for a list of the most-rated books.
+- Limit: It cannot suggest new books that few people have rated. The brief came from a freeCodeCamp course.
+- Data: The Book-Crossings ratings. I kept readers with at least 200 ratings and books with at least 100, which left 49,136 ratings of 673 books.
+- Steps: Built a table with one row for each book and one column for each reader. Measured how alike two books are by comparing who rated them and how highly. For any book, returned the closest matches. Hid one favourite from each of 604 readers, retrained, and checked whether it came back in their top 10.
+- What it shows: The hidden favourite came back for 13.7% of readers. A plain list of the most-rated books managed 8.8%, and guessing would manage about 1.5%. Books in a series find each other first, which is right but not very surprising.
+- Run it in Colab: https://colab.research.google.com/github/Ndifreke000/Portfolio_Projects/blob/main/Book_Recommendation_System_Report_and_ImplementationUsingKNN.ipynb
+
+### Odd transaction finder
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/starknet/
+
+Picks out unusual transactions on Starknet.
+
+- Problem: A network handles hundreds of transactions a minute, and nobody can read them all to find the strange ones.
+- What I did: Built a Python pipeline that fetches blocks, cleans them, trains an Isolation Forest and charts what stands out.
+- Result: It marked 74 of 521 real transactions as unusual, including every one of an older type.
+- Limit: It saw only 20 blocks and three facts about each transaction. Unusual does not mean harmful.
+- Data: 521 real transactions from 20 Starknet blocks, collected on 29 August 2025. They cover about a minute and a half.
+- Steps: Fetched the latest 20 blocks from a Starknet node. Kept three facts about each transaction: how much data it carries, the hour and its type. Trained an Isolation Forest with 200 trees. It separates the points that are easy to split from the rest. Saved the model, the marked data and a chart.
+- What it shows: The model marked 74 of 521 transactions as unusual, which is 14%. More than half of all transactions, 278, carried exactly 142 pieces of data. That is what normal looks like here. All nine transactions of an older type were marked, and so were both new account openings.
+- Open on GitHub: https://github.com/Ndifreke000/Starknet-ML-Project-Skeleton
+
+### Fake news checker
+
+Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/news/
+
+Five models compared on 79,000 news articles.
+
+- Problem: False stories spread faster than people can check them.
+- What I did: Compared five models, from logistic regression to BERT, and put the smallest one behind a web app.
+- Result: BERT reached 90% accuracy. The small model in the app reaches 69.5% and is only 258 KB.
+- Limit: The small model is strict and marks many real articles as fake. It is a teaching tool, not a fact checker.
+- Data: About 79,000 articles from a public Kaggle set: roughly 35,000 real and 44,000 fake.
+- Steps: Joined the two files, labelled them and cleaned the text. Trained five models, from logistic regression to BERT. Compared how often each one was right, and how large it was. Put the smallest network behind an API and built a web page for it.
+- What it shows: BERT was right most often, at 90%, but it is far too heavy for a free server. The random forest reached 85% and the support vector machine 81%. The network in the app is only 258 KB and is right 69.5% of the time. Small size has a price.
+- Open on GitHub: https://github.com/Ndifreke000/model-playground
+
+### Medical data report
+
+Tools: R. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/medical/
+
+Which factors matter most in patient data.
+
+- Problem: Missing values can hide which factors matter.
+- What I did: Filled the gaps with the MICE method in R, then ranked the variables with a random forest.
+- Result: Of four categories tested, only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none.
+- Limit: A link is not a cause. I share no files here, to protect patient privacy.
+- Data: Patient records with many missing values. None of it is shown here. The table above is made up.
+- Steps: Checked how much was missing in each column. Filled the gaps with MICE, which guesses each missing value from the other columns and repeats until the guesses settle. Tested four categories for a link with the outcome. Ranked the variables with a random forest.
+- What it shows: Only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none. With four tests, one result near 0.03 can happen by luck, so it needs checking on new patients.
+
+### HR performance report
+
+Tools: Power BI. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/powerbi/
+
+Three pages on staffing, performance and wellbeing.
+
+- Problem: HR and senior managers needed one place to see headcount, performance and wellbeing.
+- What I did: Built a three-page report on staffing, absence, engagement, lateness and satisfaction.
+- Result: It shows that 60% of the 50 people were rated as performing badly, then lets managers explore what relates to satisfaction.
+- Limit: It is a case study. The links are not linear, so a simple regression could mislead, and the report says so.
+- Data: A case study of 50 staff at an insurance company, built in October 2023. The people in the demo above are samples that match its totals.
+- Steps: Page one shows who works there and how they are rated: roles, full or part time, gender and lateness. Page two compares absence and engagement with satisfaction. Page three looks for what drives wellbeing. Every chart filters the others, so a manager can start from any question.
+- What it shows: 60% of staff were rated as performing badly. Satisfaction does not rise or fall in a straight line with lateness or engagement. The report says so instead of forcing a trend line. With only 50 people, a small group can swing by several points when one person changes.
+- Download on GitHub: https://github.com/Ndifreke000/hr-performance-powerbi
+
+### IT cost model
+
+Tools: Excel. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/excel/
+
+Shows whether moving off old IT systems saves money.
+
+- Problem: Leaders often compare software prices and miss costs such as diesel, cooling and staff time.
+- What I did: Built a workbook in naira with four linked sheets, about 160 formulas, 27 cost lines and 14 types of benefit.
+- Result: With the sample figures, digital costs ₦2,688 million over five years, against ₦4,665 million for staying put.
+- Limit: The figures are illustrative. Each company needs to enter its own.
+- Data: 27 cost lines and 14 types of benefit, in naira. The starting figures are samples.
+- Steps: Listed every cost of keeping old systems, including the ones people forget, such as diesel, cooling and manual workarounds. Put the same lines beside their digital version, with the setup cost. Linked four sheets with about 160 formulas, so one changed number moves the five-year result. Wrote Python scripts that build the workbook, so it can be made again from nothing.
+- What it shows: Hidden costs decide the answer. In the sample they fall from 205 to 41 million naira a year. Services cost more after the move, from 80 to 90 million a year. The model shows that too. With the sample figures, the move pays back its setup cost in about 5 months.
+- Open on GitHub: https://github.com/Ndifreke000/IT-Cost-Benefit-Analysis-Model-for-Digital-Transformation
+
+### Sales drivers
+
+Tools: Python and Plotly. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/sales/
+
+What makes one store sell more than another.
+
+- Problem: A shop can change its price, its shelf position or its advertising, but rarely knows which one matters most.
+- What I did: Built an interactive dashboard for 400 stores and trained a decision tree to rank what drives sales.
+- Result: Shelf position matters most. Stores with a good one sell almost twice as much as stores with a bad one.
+- Limit: It is a public teaching data set, not a real company. It shows a link, not proof that moving a product raises sales.
+- Data: A teaching set of 400 stores that sell the same product, with the price, shelf position, advertising and local details of each one. The stores are not real companies.
+- Steps: Split the stores into low, medium and high sales. Charted sales against price, shelf position, advertising and income. Trained a decision tree on 280 stores, trying 160 combinations of settings, and kept 120 stores for testing. Put the charts on one interactive dashboard, with a page for trying your own numbers.
+- What it shows: Shelf position matters most. Stores with a good position sell 10.2 thousand units on average, against 5.5 thousand for a bad one. Price comes next. With a good position, stores priced under 90 sell 12.4 thousand, and those at 130 or more sell 8.7 thousand. A good position at a high price still beats a bad position at a low price, but only just: 8.7 against 8.2 thousand.
+- Open on GitHub: https://github.com/Ndifreke000/Ene-s-AI-Growth-Logic
+
+### Airbnb prices
+
+Tools: Tableau. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/airbnb/
+
+What drives the price of a short stay.
+
+- Problem: Hosts need to know how size and area change what they can charge.
+- What I did: Built a Tableau dashboard with prices by bedroom and zipcode, a map and weekly revenue.
+- Result: Average price climbs from 96 for one bedroom to 585 for six.
+- Limit: Only five listings had six bedrooms, so that last average is shaky.
+- Data: One year of short-stay listings, with bedrooms, zipcode, price and revenue.
+- Steps: Worked out the average price for each number of bedrooms. Compared zipcodes in a chart and on a map. Followed revenue week by week through the year. Counted the listings behind each average, so that thin ones are easy to spot.
+- What it shows: Each extra bedroom adds between 66 and 135 to the average price. Six bedrooms average 585, but only five listings are behind that number. There are 206 listings with three bedrooms, so that average, 250, is much safer to use.
+- Open on GitHub: https://github.com/Ndifreke000/airbnb_tableau
+
+### Jobs and house prices
+
+Tools: Excel and Python. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/nigeria/
+
+Eight cities, ten years and one trap to avoid.
+
+- Problem: An overall trend can hide the opposite trend inside every group.
+- What I did: Built an Excel workbook and interactive charts covering eight Nigerian cities from 2015 to 2024.
+- Result: All cities together show prices falling as unemployment rises. Each city alone shows the opposite.
+- Limit: The data is synthetic, so this shows a method and not a finding about Nigeria.
+- Data: Synthetic data for Abuja, Benin City, Enugu, Ibadan, Kaduna, Kano, Lagos and Port Harcourt, from 2015 to 2024. A script made it, with quarterly figures for five types of property. The chart above uses yearly averages: eight cities over ten years, so 80 points.
+- Steps: Wrote a Python script that makes the data, including the 2016 recession and the 2020 pandemic. Built the Excel workbook and its charts. Drew all the cities on one chart and fitted one line. Fitted a second set of lines, one for each city, and compared the two pictures.
+- What it shows: Across all 80 points, the correlation between unemployment and price is -0.54. It looks as if prices fall when unemployment rises. Inside every city it is positive, from 0.36 in Kaduna to 0.58 in Lagos. Both are true. Expensive cities, such as Lagos and Abuja, have lower unemployment, and that pulls the overall line down. This is called Simpson's paradox. Trusting the first chart alone would point a policy or a budget the wrong way.
+- Open on GitHub: https://github.com/Ndifreke000/Nigeria-Unemployment-vs-Housing-Prices-
