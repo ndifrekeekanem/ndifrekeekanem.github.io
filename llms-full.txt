@@ -168,7 +168,7 @@ A team project tracking antibiotic resistance.
 - Result: So far the team has a cleaned practice workbook, a database design, tested access rules and a privacy checklist.
 - Limit: It is at an early stage and uses synthetic data. The dashboards and the Python analysis are still plans.
 - Data: A practice workbook with synthetic laboratory results. No patient data is used.
-- Steps: Split the team into groups for Excel, SQL, Power BI and Python, each with its own repository and tasks. Cleaned the practice workbook so that every group starts from the same data. Designed the database and tested who can read what. Wrote a privacy checklist that must be met before any real data is used.
+- Steps: Split the team into groups for Excel, SQL, Power BI and Python, each with its own repository and tasks. Cleaned the practice workbook so that every group starts from the same data. Drafted the database design and tested who can read what. Wrote a privacy checklist that must be met before any real data is used.
 - What it shows: The table to aim for is one that doctors already know: for each germ and antibiotic, the share of samples that the drug still works on.
 - Open on GitHub: https://github.com/AMR-Playbook
 
@@ -346,12 +346,12 @@ Tools: Excel. Type: Dashboards. Page: https://ndifrekeekanem.github.io/projects/
 Shows whether moving off old IT systems saves money.
 
 - Problem: Leaders often compare software prices and miss costs such as diesel, cooling and staff time.
-- What I did: Built a workbook in naira with four linked sheets, about 160 formulas, 27 cost lines and 14 types of benefit.
+- What I did: Built a workbook in naira with four linked sheets, 215 formulas, 27 cost lines and 14 types of benefit.
 - Result: With the sample figures, digital costs ₦2,688 million over five years, against ₦4,665 million for staying put.
 - Limit: The figures are illustrative. Each company needs to enter its own.
 - Data: 27 cost lines and 14 types of benefit, in naira. The starting figures are samples.
-- Steps: Listed every cost of keeping old systems, including the ones people forget, such as diesel, cooling and manual workarounds. Put the same lines beside their digital version, with the setup cost. Linked four sheets with about 160 formulas, so one changed number moves the five-year result. Wrote Python scripts that build the workbook, so it can be made again from nothing.
-- What it shows: Hidden costs decide the answer. In the sample they fall from 205 to 41 million naira a year. Services cost more after the move, from 80 to 90 million a year. The model shows that too. With the sample figures, the move pays back its setup cost in about 5 months.
+- Steps: Listed every cost of keeping old systems, including the ones people forget, such as diesel, cooling and manual workarounds. Put the same lines beside their digital version, with the setup cost. Linked four sheets with 215 formulas, so one changed number moves the five-year result. Wrote Python scripts that build the workbook, so it can be made again from nothing.
+- What it shows: Hidden costs decide the answer. In the sample they fall from 205 to 41 million naira a year. Services cost more after the move, from 80 to 90 million a year. The model shows that too. With the sample figures, the move pays back its setup cost in about 4.4 months.
 - Open on GitHub: https://github.com/Ndifreke000/IT-Cost-Benefit-Analysis-Model-for-Digital-Transformation
 
 ### Sales drivers
