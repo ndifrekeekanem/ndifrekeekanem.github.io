@@ -286,13 +286,13 @@ Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/pr
 
 Picks out unusual transactions on Starknet.
 
-- Problem: A network handles hundreds of transactions a minute, and nobody can read them all to find the strange ones.
+- Problem: A network handles thousands of transactions an hour, and nobody can read them all to find the strange ones.
 - What I did: Built a Python pipeline that fetches blocks, cleans them, trains an Isolation Forest and charts what stands out.
-- Result: It marked 74 of 521 real transactions as unusual, including every one of an older type.
-- Limit: It saw only 20 blocks and three facts about each transaction. Unusual does not mean harmful.
-- Data: 521 real transactions from 20 Starknet blocks, collected on 29 August 2025. They cover about a minute and a half.
-- Steps: Fetched the latest 20 blocks from a Starknet node. Kept three facts about each transaction: how much data it carries, the hour and its type. Trained an Isolation Forest with 200 trees. It separates the points that are easy to split from the rest. Saved the model, the marked data and a chart.
-- What it shows: The model marked 74 of 521 transactions as unusual, which is 14%. More than half of all transactions, 278, carried exactly 142 pieces of data. That is what normal looks like here. All nine transactions of an older type were marked, and so were both new account openings.
+- Result: On 3,535 real transactions from one day, 66 were marked as unusual every time I repeated the test.
+- Limit: Nobody has labelled these transactions, so I cannot give an accuracy. Unusual does not mean harmful.
+- Data: 3,535 real transactions from 1,200 Starknet blocks, spread over 24 hours on 28 and 29 December 2026. The first version used 521 transactions from 20 blocks in August 2025, and the demo above shows that run.
+- Steps: Read the blocks from public Starknet nodes, and move to a second node when one fails. Turned each transaction into 12 numbers, such as its size, the calls it packs, the gas it uses and how active its sender is. Trained an Isolation Forest with 1,000 trees. It separates the points that are easy to split from the rest. Trained it again from 10 other starting points, to see which marks stay. Wrote a report, a chart and a list with the main reason for each mark.
+- What it shows: I set it to mark the top 2%, which is 71 transactions. The number is my choice. The reasons are what matter. 66 of them were marked every time. Another 14 came and went. The most common reason was many calls packed into one transaction. In the first version, the hour was the same for every transaction, so it added nothing. I replaced it.
 - Open on GitHub: https://github.com/Ndifreke000/Starknet-ML-Project-Skeleton
 
 ### Fake news checker
