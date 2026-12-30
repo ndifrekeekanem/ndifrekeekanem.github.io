@@ -2,7 +2,7 @@
 // Run "node build.js" after changing data.js or the page text below.
 const fs=require('fs'),U='https://ndifrekeekanem.github.io',day=new Date().toISOString().slice(0,10);
 const {PROJECTS,JOBS,PRS}=new Function(fs.readFileSync('assets/data.js','utf8')+';return{PROJECTS,JOBS,PRS}')();
-const GROUPS=['Products','Blockchain','Machine learning','Dashboards'],MORE=require('./assets/details.js'),LEAD=['blocra','stellar','sybil','viction','powerbi','asuu','books','excel','educhain'];
+const GROUPS=['Products','Machine learning','Dashboards','Blockchain'],MORE=require('./assets/details.js'),LEAD=['amr','news','viction','books','blocra'];
 const AWARDS=['Best Infrastructure Tooling, Buidlathon, for BlocRA','2nd place, Viction Chain Hackathon','Bounty winner, Lagos Web3 Hackathon'];
 const CERTS=[['freeCodeCamp',['Data Analysis with Python','Machine Learning with Python','Scientific Computing with Python','Data Visualization with D3']],['Great Learning Academy',['SQL for Data Science','Data Visualization with Power BI','TensorFlow with Python']]];
 const SKILLS=['Data engineering','Data pipelines','SQL','Python','Rust','TypeScript','On-chain data','Payment data','Dune Analytics','FastAPI','Data analysis','Machine learning','R','Excel','Power BI','Tableau'];
@@ -48,7 +48,7 @@ ${ld({'@context':'https://schema.org','@graph':o.graph})}</head>
 <main>${body}</main>
 ${o.demo?['cities','viction','data','demos'].map(f=>`<script src="/assets/${f}.js"></script>`).join(''):''}<footer><h2>Need work like this?</h2><p>${SEEK}</p><p class="btns"><a class="btn hot" href="/#contact">Contact me</a>${LINKS.slice(0,2).map(l=>`<a class="btn" href="${l[1]}">${l[0]}</a>`).join('')}</p></footer></body></html>
 `;
-const more=p=>{const m=MORE[p.k];if(!m)throw Error('No details for '+p.k);const li=A=>A.map(x=>`<li>${h(x)}</li>`).join('');return`<div class="deep"><section><h2>The data</h2><p>${h(m.data)}</p></section><section><h2>How I built it</h2><ol>${li(m.steps)}</ol></section><section><h2>What it shows</h2><ul>${li(m.found)}</ul></section><section><h2>What each tool does</h2><dl class="perf">${m.parts.map(x=>`<dt>${h(x[0])}</dt><dd>${h(x[1])}</dd>`).join('')}</dl></section></div>`};
+const more=p=>{const m=MORE[p.k];if(!m)throw Error('No details for '+p.k);const li=A=>A.map(x=>`<li>${h(x)}</li>`).join('');const sec=(t,A)=>A?`<section><h2>${t}</h2><ul>${li(A)}</ul></section>`:'';return`${m.flow?`<ol class="flow" aria-label="How the data moves">${li(m.flow)}</ol>`:''}<div class="deep"><section><h2>The data</h2><p>${h(m.data)}</p></section><section><h2>How I built it</h2><ol>${li(m.steps)}</ol></section>${sec('What went wrong, and the fix',m.wrong)}${sec('How I know it works',m.tests)}<section><h2>What it shows</h2><ul>${li(m.found)}</ul></section>${sec('What I would do next',m.next)}<section><h2>What each tool does</h2><dl class="perf">${m.parts.map(x=>`<dt>${h(x[0])}</dt><dd>${h(x[1])}</dd>`).join('')}</dl></section></div>`};
 const crumbs=(...L)=>({'@type':'BreadcrumbList',itemListElement:L.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
 const who={'@type':'Person','@id':U+'/#me',name:'Ndifreke Ekanem',url:U+'/'};
 PROJECTS.forEach((p,i)=>{
@@ -123,7 +123,7 @@ ${CERTS.map(([o,c])=>`- ${o}: ${c.join(', ')}`).join('\n')}
 
 ## Projects
 
-${PROJECTS.map(p=>`### ${p.n}\n\nTools: ${p.t}. Type: ${p.c}. Page: ${page(p)}\n\n${p.s}\n\n- Problem: ${p.p}\n- What I did: ${p.d}\n- Result: ${p.r}\n${(p.perf||[]).map(x=>`- ${x[0]}: ${x[1]}\n`).join('')}- Limit: ${p.x}\n- Data: ${MORE[p.k].data}\n- Steps: ${MORE[p.k].steps.join(' ')}\n- What it shows: ${MORE[p.k].found.join(' ')}${p.l.map(l=>`\n- ${l[0]}: ${abs(l[1])}`).join('')}`).join('\n\n')}
+${PROJECTS.map(p=>`### ${p.n}\n\nTools: ${p.t}. Type: ${p.c}. Page: ${page(p)}\n\n${p.s}\n\n- Problem: ${p.p}\n- What I did: ${p.d}\n- Result: ${p.r}\n${(p.perf||[]).map(x=>`- ${x[0]}: ${x[1]}\n`).join('')}- Limit: ${p.x}\n- Data: ${MORE[p.k].data}\n- Steps: ${MORE[p.k].steps.join(' ')}\n${[['What went wrong, and the fix','wrong'],['How I know it works','tests'],['What I would do next','next']].filter(x=>MORE[p.k][x[1]]).map(x=>`- ${x[0]}: ${MORE[p.k][x[1]].join(' ')}\n`).join('')}- What it shows: ${MORE[p.k].found.join(' ')}${p.l.map(l=>`\n- ${l[0]}: ${abs(l[1])}`).join('')}`).join('\n\n')}
 `);
 save('robots.txt',`# Search engines and AI agents are welcome.
 # Plain-text profile: ${U}/llms-full.txt
