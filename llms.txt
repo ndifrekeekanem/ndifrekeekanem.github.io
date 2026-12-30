@@ -12,10 +12,10 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 
 ## Products
 
-- [Kaduna AMR Watch](https://ndifrekeekanem.github.io/projects/amr/): SQL and Python. A tested data pipeline for tracking antibiotic resistance.
-- [EduChain](https://ndifrekeekanem.github.io/projects/educhain/): TypeScript. A learning platform designed for Northern Nigeria.
+- [AMR Surveillance Pipeline](https://ndifrekeekanem.github.io/projects/amr/): SQL and Python. A tested data pipeline for tracking antibiotic resistance.
+- [Offline Learning Platform](https://ndifrekeekanem.github.io/projects/educhain/): TypeScript. A learning platform designed for Northern Nigeria.
 - [BlocRA](https://ndifrekeekanem.github.io/projects/blocra/): Rust and TypeScript. Blockchain analytics you can prove. Best Infrastructure Tooling, Buidlathon.
-- [Xandeum Observer](https://ndifrekeekanem.github.io/projects/xandeum/): TypeScript. Watches the health of a storage network.
+- [Xandeum Node Monitor](https://ndifrekeekanem.github.io/projects/xandeum/): TypeScript. Watches the health of a storage network.
 - [Stellar Insights](https://ndifrekeekanem.github.io/projects/stellar/): Rust and TypeScript. Checks that a payment route is healthy before the money moves.
 
 ## Machine learning
@@ -39,7 +39,7 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 - [Viction Cohort Retention](https://ndifrekeekanem.github.io/projects/viction/): SQL. Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
 - [Art/Peace Growth Analytics](https://ndifrekeekanem.github.io/projects/artpeace/): SQL. How an online pixel art game grew over three seasons.
 - [Starknet Activity Monitor](https://ndifrekeekanem.github.io/projects/flow/): SQL. Shows whether a busy day is real growth or just a spike.
-- [Sybil Wallet Detector](https://ndifrekeekanem.github.io/projects/sybil/): Rust. Spots one person hiding behind many wallets.
+- [Multi-Wallet Fraud Detector](https://ndifrekeekanem.github.io/projects/sybil/): Rust. Spots one person hiding behind many wallets.
 - [Celo Query Explorer](https://ndifrekeekanem.github.io/projects/sentinel/): TypeScript. A prototype for asking a blockchain questions in plain English.
 
 ## Contact

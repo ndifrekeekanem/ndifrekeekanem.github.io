@@ -90,14 +90,14 @@ BSc Computer Science, Kaduna State University, 2019 to 2023. Studied computer sc
 
 ## Projects
 
-### Kaduna AMR Watch
+### AMR Surveillance Pipeline
 
 Tools: SQL and Python. Type: Products. Page: https://ndifrekeekanem.github.io/projects/amr/
 
 A tested data pipeline for tracking antibiotic resistance.
 
 - Problem: Hospitals need to see which antibiotics are losing their effect.
-- What I did: Led a team project and built a PostgreSQL pipeline that checks every row, sets bad ones aside with a reason, and feeds a Python analysis and a web report.
+- What I did: Led a team project, Kaduna AMR Watch, and built a PostgreSQL pipeline that checks every row, sets bad ones aside with a reason, and feeds a Python analysis and a web report.
 - Result: It loads 94,454 lab results in one repeatable step. SQL, Python and the web report give the same numbers.
 - Limit: All the data is synthetic, so it says nothing about Kaduna yet. The Power BI report is prepared but not built.
 - Data: A practice workbook with synthetic laboratory results from four fictional hospitals: 9,108 samples and 94,454 test results. No patient data is used.
@@ -108,21 +108,21 @@ A tested data pipeline for tracking antibiotic resistance.
 - What it shows: The database rebuilds 23 of the 25 numbers in the answer key. The other two describe a raw file that is not published. When fewer than 30 samples were tested, the report shows no percentage, because it would mislead. A model to predict resistance was right 59.7% of the time, and always guessing resistant gives 60.0%. It does not help, and the project says so.
 - Open on GitHub: https://github.com/AMR-Playbook
 
-### EduChain
+### Offline Learning Platform
 
 Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/educhain/
 
 A learning platform designed for Northern Nigeria.
 
 - Problem: Many learners in Northern Nigeria have weak internet and few courses made for them.
-- What I did: Co-built a learning site at a hackathon, then finished it with 8 short courses, quizzes and lessons you can save and read offline.
+- What I did: Co-built EduChain, a learning site, at a hackathon, then finished it with 8 short courses, quizzes and lessons you can save and read offline.
 - Result: In testing, a saved course opened with the server switched off, and the progress was still there after a reload.
 - Limit: The finished version is on GitHub. The open site is still the first hackathon version, with sample numbers. No teacher has reviewed the lessons yet.
 - Data: 8 courses with 32 lessons and 40 quiz questions, written for this project. No learner data is collected.
 - Steps: Gave each course its own lessons and quiz. Made the browser save a whole course, so it opens with no connection. Kept progress and quiz scores in the browser, with no account needed. Moved the optional AI help to the server, so its key never reaches the browser.
 - What it shows: The first version only imitated offline saving. The finished code really does it. A saved course takes less than 1 MB. Lessons are in English. Only the wallet guide has a Hausa version, and a Hausa speaker still has to check it.
 - Open the first version: https://v0-edu-chain-admin.vercel.app/
-- Open on GitHub: https://github.com/Ndifreke000/educhain
+- Open on GitHub: https://github.com/Ndifreke000/offline-learning-platform
 
 ### BlocRA
 
@@ -146,7 +146,7 @@ Blockchain analytics you can prove. Best Infrastructure Tooling, Buidlathon.
 - Open BlocRA: https://blocra-app.vercel.app
 - Open on GitHub: https://github.com/Blocra-HQ
 
-### Xandeum Observer
+### Xandeum Node Monitor
 
 Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projects/xandeum/
 
@@ -160,7 +160,7 @@ Watches the health of a storage network.
 - Steps: A small function in the site finds the nodes and collects their numbers. Each node gets a health score: how long it has been up counts for 40%, whether it is online 35% and how quickly it answers 25%. Rules turn the numbers into alerts, such as a node that goes offline, is nearly full, or answers 2.5 times slower than average. The dashboard lets operators search, filter and compare nodes. An earnings calculator uses example rates.
 - What it shows: An early version showed alerts for 37 of 94 nodes. Most came from lost messages and restarted nodes, not real faults. After I fixed the rules, it was 0 to 2. Comparing a node with the network average still works when the whole network slows down, so I use it together with fixed limits.
 - Open the site: https://xandeum-observer.vercel.app
-- Open on GitHub: https://github.com/Ndifreke000/xandeum-observer
+- Open on GitHub: https://github.com/Ndifreke000/xandeum-node-monitor
 
 ### Stellar Insights
 
@@ -374,7 +374,7 @@ Shows whether a busy day is real growth or just a spike.
 - Open the dashboard: https://dune.com/ndii/token-flow-analyzer-monitoring-starknet-transfer-patterns
 - Read the SQL: https://github.com/Ndifreke000/onchain-sql-analytics/tree/main/starknet
 
-### Sybil Wallet Detector
+### Multi-Wallet Fraud Detector
 
 Tools: Rust. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/sybil/
 
@@ -387,7 +387,7 @@ Spots one person hiding behind many wallets.
 - Data: Wallet activity on the Linea network. It can be loaded from a Dune export, a CSV file or directly from the chain.
 - Steps: Work out seven signals for each wallet, such as how regular its timing is, who funded it and which contracts it uses. Draw a graph that links wallets sharing a funder or behaviour, then find the groups. Compare each wallet with all the others to see how unusual it is, counting only the suspicious direction. Combine the three into one score from 0 to 100: 40% unusual behaviour, 30% group and 30% warning signs. Return the score with its top three reasons in plain English.
 - What it shows: Shared funding is the heaviest warning sign in the score. A score of 70 or more counts as high risk, and 40 or more as medium. The reasons matter as much as the score. Nobody should be blocked by a number they cannot question.
-- Open on GitHub: https://github.com/Ndifreke000/sybil-wallet-detector
+- Open on GitHub: https://github.com/Ndifreke000/multi-wallet-fraud-detector
 
 ### Celo Query Explorer
 
