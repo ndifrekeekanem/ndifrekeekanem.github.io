@@ -12,10 +12,18 @@ if(!still&&matchMedia('(hover:hover)').matches)$('hero').addEventListener('point
 $('wf').onclick=()=>$('fv').play().catch(()=>{});
 
 // The laptop shows my GitHub work by year. Its numbers are in laptop.js
-{const g=$('lc'),L=window.LAPTOP||(typeof LAPTOP!=='undefined'&&LAPTOP);if(!L||!L.charts?.length)$('lt').remove();else{const T=L.charts;let k=0;
-  const t=el(g,'text',{x:232,y:462,class:'t'},''),row=Array.from({length:Math.max(...T.map(c=>c.bars.length))},()=>{const b=el(g,'g',{});return{g:b,b:el(b,'rect',{y:586,height:4}),v:el(b,'text',{y:580,'text-anchor':'middle'},''),y:el(b,'text',{y:618,class:'y','text-anchor':'middle'},'')}});
-  // Bars and words shrink as a chart gets more of them, up to seven
-  const draw=()=>{const {title:name,bars:Y}=T[k],D=Y.map(b=>b[1]),m=Math.max(...D,1),n=D.length,W=290/n,bw=Math.min(40,W*.68),[big,small]=n<5?[25,20]:n<6?[22,14.5]:n<7?[20,15]:[19,11.5];t.textContent=name;row.forEach((r,i)=>{r.g.style.display=i<n?'':'none';if(i>=n)return;const x=216+W*i+W/2,h=Math.max(4,D[i]/m*88);r.b.setAttribute('x',x-bw/2);r.b.setAttribute('width',bw);r.b.setAttribute('fill',i===n-1?'#ff6a3d':'#8fa0ff');r.b.setAttribute('height',h);r.b.setAttribute('y',590-h);r.v.setAttribute('x',x);r.v.setAttribute('y',583-h);r.v.style.fontSize=big+'px';r.v.textContent=D[i].toLocaleString('en-GB',m>9999?{notation:'compact',maximumFractionDigits:0}:{});r.y.setAttribute('x',x);r.y.style.fontSize=small+'px';r.y.textContent=Y[i][0]});$('lt').setAttribute('aria-label',`${name}: `+Y.map(b=>`${b[0]}, ${b[1]}`).join('; '))},next=()=>{k=(k+1)%T.length;draw()};
+// The laptop: five kinds of chart, all drawn from assets/laptop.js
+{const L=window.LAPTOP||(typeof LAPTOP!=='undefined'&&LAPTOP);if(!L||!L.charts?.length)$('lt').remove();else{
+  const T=L.charts,hot='#ff6a3d',cool='#8fa0ff',ring=['#e0602f','#3f8fe0','#b8860b','#9b6bf0','#1fa187','#6d7391'];let k=0,g;
+  const num=(v,m)=>v.toLocaleString('en-GB',m>9999?{notation:'compact',maximumFractionDigits:0}:{});
+  const tx=(x,y,s,size,a='middle',c='')=>el(g,'text',{x,y,'text-anchor':a,class:c,style:`font-size:${size}px;paint-order:stroke;stroke:#0f1220;stroke-width:5px`},s);
+  const kinds={
+    bar(D,m){const n=D.length,W=290/n,bw=Math.min(40,W*.68),[big,small]=n<5?[25,20]:n<6?[22,14.5]:n<7?[20,15]:[19,11.5];D.forEach(([a,v],i)=>{const x=216+W*i+W/2,h=Math.max(4,v/m*88);el(g,'rect',{x:x-bw/2,y:590-h,width:bw,height:h,fill:i===n-1?hot:cool});tx(x,583-h,num(v,m),big);tx(x,618,a,small,'middle','y')})},
+    side(D,m){const n=D.length,H=146/n,f=n<4?17:14.5;D.forEach(([a,v],i)=>{const y=474+H*i+H/2,h=Math.min(24,H*.62),w=Math.max(3,v/m*92);tx(230,y+5,a,f,'start','y');el(g,'rect',{x:362,y:y-h/2,width:w,height:h,fill:i?cool:hot});tx(368+w,y+6,num(v,m),f+2,'start')})},
+    line(D,m){const n=D.length,P=D.map(([,v],i)=>[242+i*236/(n-1),592-v/m*84]),d='M'+P.map(p=>p.join(' ')).join('L');el(g,'path',{d:d+`L${P[n-1][0]} 596L242 596z`,fill:cool,opacity:.2});el(g,'path',{d,fill:'none',stroke:cool,'stroke-width':4,'stroke-linejoin':'round'});P.forEach(([x,y],i)=>{el(g,'circle',{cx:x,cy:y,r:6,fill:i===n-1?hot:cool,stroke:'#0f1220','stroke-width':2});tx(x-(i<n-1&&y-P[i+1][1]>25?11:0),y-12,num(D[i][1],m),19);tx(x,618,D[i][0],15,'middle','y')})},
+    ring(D){const all=D.reduce((a,b)=>a+b[1],0),R=46,C=2*Math.PI*R;let o=0;D.forEach(([a,v],i)=>{const l=v/all*C;el(g,'circle',{cx:286,cy:546,r:R,fill:'none',stroke:ring[i],'stroke-width':24,'stroke-dasharray':`${l-2} ${C-l+2}`,'stroke-dashoffset':-o,transform:'rotate(-90 286 546)'});o+=l;const y=486+i*25;el(g,'rect',{x:366,y:y-11,width:13,height:13,fill:ring[i]});tx(387,y,a,15,'start','y');tx(494,y,v,16,'end')});tx(286,554,all,24)},
+    dots(D){const [[a,v],[,all]]=D;for(let i=0;i<all;i++)el(g,'circle',{cx:238+i%20*13.2,cy:488+Math.floor(i/20)*18,r:5,fill:i<v?cool:hot});tx(232,602,v,30,'start');tx(276,601,a,16,'start','y')}};
+  const draw=()=>{const {title,type='bar',data:D}=T[k];$('lc').replaceChildren();g=el($('lc'),'g',{});el(g,'text',{x:232,y:462,class:'t'},title);kinds[type](D,Math.max(...D.map(d=>d[1]),1));if(!still)g.animate([{opacity:0},{opacity:1}],400);$('lt').setAttribute('aria-label',`${title}: `+D.map(d=>`${d[0]}, ${d[1]}`).join('; '))},next=()=>{k=(k+1)%T.length;draw()};
   draw();let tm=still?0:setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)next()},4000);$('lt').onclick=()=>{clearInterval(tm);next()}}}
 
 // Project details
