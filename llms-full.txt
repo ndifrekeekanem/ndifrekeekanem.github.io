@@ -258,15 +258,17 @@ Picks out unusual transactions on Starknet.
 
 Tools: R. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/medical/
 
-Which factors matter most in patient data.
+What matters most when patient data is full of gaps.
 
-- Problem: Missing values can hide which factors matter.
-- What I did: Filled the gaps with the MICE method in R, then ranked the variables with a random forest.
-- Result: Of four categories tested, only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none.
-- Limit: A link is not a cause. I share no files here, to protect patient privacy.
-- Data: Patient records with many missing values. None of it is shown here. The table above is made up.
-- Steps: Checked how much was missing in each column. Filled the gaps with MICE, which guesses each missing value from the other columns and repeats until the guesses settle. Tested four categories for a link with the outcome. Ranked the variables with a random forest.
-- What it shows: Only the main symptom showed a clear link, with a p-value of about 0.03. Minor symptoms showed none. With four tests, one result near 0.03 can happen by luck, so it needs checking on new patients.
+- Problem: Dropping every patient with a missing value would throw away two thirds of the records.
+- What I did: Cleaned the records of 918 anonymous heart patients from four hospitals, filled the gaps two ways, tested 11 factors and trained a random forest.
+- Result: Five factors had a clear link with heart disease. At hospitals the model had never seen, its AUC was 0.72 to 0.87, where 0.50 is guessing.
+- Limit: The patients were seen in the 1980s and most were men. It is a study project, not medical advice.
+- Data: 918 anonymous patients from Cleveland, Budapest, Switzerland and Long Beach, shared by the UCI Machine Learning Repository with the names removed. The table in the demo is made up.
+- Steps: Found the hidden gaps. A cholesterol of 0 is impossible, so it means nobody measured it. Hid some known values, filled them in, and compared the guesses with the truth. Tested 11 factors together and corrected for luck. Trained on three hospitals and tested on the fourth, once for each hospital.
+- What I would do next: Try it on newer patients, with more women.
+- What it shows: The clear links are type of chest pain, sex, chest pain on exercise, and two heart-tracing measures taken during exercise. The clever way of filling gaps, MICE, was better on only 5 of 11 columns, and the predictions came out about the same as with a simple fill. In Switzerland the model expected 62% of patients to be sick, but 93% were. It cannot know how common disease is at a new hospital.
+- Open on GitHub: https://github.com/Ndifreke000/clinical-factor-analysis
 
 ### Workforce Analytics
 

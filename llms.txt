@@ -25,7 +25,7 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 - [KNN Book Recommender](https://ndifrekeekanem.github.io/projects/books/): Python. Finds your next book from what similar readers liked.
 - [Strike Sentiment NLP](https://ndifrekeekanem.github.io/projects/asuu/): Python. What 10,000 tweets said about the university strike.
 - [Starknet Anomaly Detector](https://ndifrekeekanem.github.io/projects/starknet/): Python. Picks out unusual transactions on Starknet.
-- [Clinical Factor Analysis](https://ndifrekeekanem.github.io/projects/medical/): R. Which factors matter most in patient data.
+- [Clinical Factor Analysis](https://ndifrekeekanem.github.io/projects/medical/): R. What matters most when patient data is full of gaps.
 
 ## Dashboards
 
