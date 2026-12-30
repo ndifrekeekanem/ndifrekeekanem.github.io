@@ -165,11 +165,11 @@ A team project tracking antibiotic resistance.
 
 - Problem: Hospitals need to see which antibiotics are losing their effect.
 - What I did: Set up a team learning project with separate groups for Excel, SQL, Power BI and Python.
-- Result: So far the team has a cleaned practice workbook, a database design, tested access rules and a privacy checklist.
-- Limit: It is at an early stage and uses synthetic data. The dashboards and the Python analysis are still plans.
-- Data: A practice workbook with synthetic laboratory results. No patient data is used.
-- Steps: Split the team into groups for Excel, SQL, Power BI and Python, each with its own repository and tasks. Cleaned the practice workbook so that every group starts from the same data. Drafted the database design and tested who can read what. Wrote a privacy checklist that must be met before any real data is used.
-- What it shows: The table to aim for is one that doctors already know: for each germ and antibiotic, the share of samples that the drug still works on.
+- Result: The database, the Python analysis and a web report work, and they agree with each other.
+- Limit: All the data is synthetic, so it says nothing about Kaduna yet. The Power BI report is prepared but not built.
+- Data: A practice workbook with synthetic laboratory results from four fictional hospitals. No patient data is used.
+- Steps: Split the team into groups for Excel, SQL, Power BI and Python, each with its own repository and tasks. Built a PostgreSQL database that loads the workbook, sets bad rows aside with a reason and controls who can read what. Wrote a Python analysis that shows how sure each number is, tests trends over time and prints a report for each hospital. Made a web report that works on a phone, for a doctor with ten seconds to spare.
+- What it shows: The database rebuilds 23 of the 25 numbers in the answer key. The other two describe a raw file that is not published. When fewer than 30 samples were tested, the report shows no percentage, because it would mislead. A model to predict resistance was right 59.7% of the time, and always guessing resistant gives 60.0%. It does not help, and the project says so.
 - Open on GitHub: https://github.com/AMR-Playbook
 
 ### Fake account finder
