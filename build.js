@@ -6,7 +6,7 @@ const GROUPS=['Products','Machine learning','Dashboards','Blockchain'],MORE=requ
 const AWARDS=['Best Infrastructure Tooling, Buidlathon, for BlocRA','2nd place, Viction Chain Hackathon','Bounty winner, Lagos Web3 Hackathon'];
 // Certificates: name, year, and a longer official name if the page shows a short one. The page, search data and text profile all use this list.
 const CERTS=[['freeCodeCamp',[['Data Analysis with Python',2023],['Machine Learning with Python',2023],['College Algebra with Python',2024],['Scientific Computing with Python',2023],['Data Visualization with D3',2023],['Front End Development Libraries',2023],['JavaScript Algorithms and Data Structures',2022]]],
-  ['Great Learning Academy',[['SQL for Data Science',2023],['Data Visualization with Power BI',2023],['TensorFlow with Python',2023],['Multivariate Time Series Forecasting in R',2023],['Marketing and Retail Analytics, Advanced',2023]]],
+  ['Great Learning Academy',[['SQL for Data Science',2023],['Data Visualization with Power BI',2023],['Multivariate Time Series Forecasting in R',2023],['TensorFlow with Python',2023],['Marketing and Retail Analytics, Advanced',2023]]],
   ['Kaggle',[['Intermediate Machine Learning',2023],['Intro to Machine Learning',2023]]],
   ['LinkedIn Learning',[['Learning Data Analytics, Part 2',2023,'Learning Data Analytics Part 2: Extending and Applying Core Knowledge']]]];
 const NCERT=CERTS.reduce((n,[,c])=>n+c.length,0);
@@ -40,7 +40,7 @@ fill('pk',PROJECTS.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="f
 fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=>`<a class="c" href="projects/${p.k}/" data-open="${p.k}"><small>${h(p.t)}</small><b>${h(p.n)}</b><span>${h(first(p))}</span></a>`).join(''));
 fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'+h(j[3]):''}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
 const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
-fill('CERTS',`<h3 class="big">${NCERT} certificates</h3><div>${[CERTS[0],CERTS[3]].map(certs).join('')}</div><div>${[CERTS[1],CERTS[2]].map(certs).join('')}</div>`);
+fill('CERTS',`<h3 class="big">${NCERT} certificates</h3>${CERTS.map(c=>`<div>${certs(c)}</div>`).join('')}`);
 save('index.html',s);
 
 // Project pages
