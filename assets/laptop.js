@@ -12,7 +12,6 @@
 // Projects started and Forks a year: repos on github.com/Ndifreke000 by the year each was made. Started counts the 75 public ones that are not forks.
 // GitHub activity: contributions a year as shown on the public profile.
 // Merged code and Merged into: pull requests accepted into projects that are not mine. Merged into covers all years.
-// Most commits: my own commits in my public projects. C, Python and DevOps are the ALX course repos.
 const LAPTOP = {
   charts: [
     { title: 'Rows of data', type: 'bar', data: [['Tweets', 10000], ['Ratings', 12425], ['Blocks', 38760], ['News', 68146], ['Labs', 94454]] },
@@ -23,7 +22,6 @@ const LAPTOP = {
     { title: 'GitHub activity', type: 'line', data: [['2022', 700], ['2023', 88], ['2024', 129], ['2025', 524], ['2026', 7561]] },
     { title: 'Merged into', type: 'side', data: [['MyFans', 15], ['Agora', 14], ['Boxmeout', 12], ['Health Chain', 11], ['PrediFi', 10]] },
     { title: 'Merged code, 2026', type: 'line', data: [['Q1', 121], ['Q2', 48], ['Q3', 43], ['Q4', 38]] },
-    { title: 'Most commits', type: 'side', data: [['Stellar Insights', 1623], ['C course', 284], ['Python course', 167], ['DevOps course', 138], ['Portfolio work', 49]] },
     { title: 'Projects started', type: 'line', data: [['2022', 9], ['2023', 16], ['2024', 12], ['2025', 26], ['2026', 12]] },
     { title: 'Forks a year', type: 'bar', data: [['2022', 7], ['2023', 4], ['2024', 32], ['2025', 18], ['2026', 85]] }
   ]
