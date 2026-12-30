@@ -12,9 +12,10 @@ if(!still&&matchMedia('(hover:hover)').matches)$('hero').addEventListener('point
 $('wf').onclick=()=>$('fv').play().catch(()=>{});
 
 // The laptop shows my GitHub work by year. Its numbers are in laptop.js
-{const g=$('lc'),L=window.LAPTOP||(typeof LAPTOP!=='undefined'&&LAPTOP);if(!L||!L.charts?.length)$('lt').remove();else{const T=L.charts,n=T[0].bars.length,W=290/n,B=[];let k=0;
-  const t=el(g,'text',{x:232,y:462,class:'t'},''),row=T[0].bars.map((_,i)=>{const x=216+W*i+W/2;return{b:el(g,'rect',{x:x-20,width:40,y:586,height:4,fill:i===n-1?'#ff6a3d':'#8fa0ff'}),v:el(g,'text',{x,y:580,'text-anchor':'middle'},''),y:el(g,'text',{x,y:618,class:'y','text-anchor':'middle',style:'font-size:20px'},'')}});
-  const draw=()=>{const {title:name,bars:Y}=T[k],D=Y.map(b=>b[1]),m=Math.max(...D,1);t.textContent=name;row.forEach((r,i)=>{const h=Math.max(4,D[i]/m*88);r.b.setAttribute('height',h);r.b.setAttribute('y',590-h);r.v.setAttribute('y',583-h);r.v.textContent=D[i].toLocaleString('en-GB',m>9999?{notation:'compact',maximumFractionDigits:0}:{});r.y.textContent=Y[i][0]});$('lt').setAttribute('aria-label',`${name}: `+Y.map(b=>`${b[0]}, ${b[1]}`).join('; '))},next=()=>{k=(k+1)%T.length;draw()};
+{const g=$('lc'),L=window.LAPTOP||(typeof LAPTOP!=='undefined'&&LAPTOP);if(!L||!L.charts?.length)$('lt').remove();else{const T=L.charts;let k=0;
+  const t=el(g,'text',{x:232,y:462,class:'t'},''),row=Array.from({length:Math.max(...T.map(c=>c.bars.length))},()=>{const b=el(g,'g',{});return{g:b,b:el(b,'rect',{y:586,height:4}),v:el(b,'text',{y:580,'text-anchor':'middle'},''),y:el(b,'text',{y:618,class:'y','text-anchor':'middle'},'')}});
+  // Bars and words shrink as a chart gets more of them, up to seven
+  const draw=()=>{const {title:name,bars:Y}=T[k],D=Y.map(b=>b[1]),m=Math.max(...D,1),n=D.length,W=290/n,bw=Math.min(40,W*.68),[big,small]=n<5?[25,20]:n<6?[22,14.5]:n<7?[20,15]:[19,11.5];t.textContent=name;row.forEach((r,i)=>{r.g.style.display=i<n?'':'none';if(i>=n)return;const x=216+W*i+W/2,h=Math.max(4,D[i]/m*88);r.b.setAttribute('x',x-bw/2);r.b.setAttribute('width',bw);r.b.setAttribute('fill',i===n-1?'#ff6a3d':'#8fa0ff');r.b.setAttribute('height',h);r.b.setAttribute('y',590-h);r.v.setAttribute('x',x);r.v.setAttribute('y',583-h);r.v.style.fontSize=big+'px';r.v.textContent=D[i].toLocaleString('en-GB',m>9999?{notation:'compact',maximumFractionDigits:0}:{});r.y.setAttribute('x',x);r.y.style.fontSize=small+'px';r.y.textContent=Y[i][0]});$('lt').setAttribute('aria-label',`${name}: `+Y.map(b=>`${b[0]}, ${b[1]}`).join('; '))},next=()=>{k=(k+1)%T.length;draw()};
   draw();let tm=still?0:setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)next()},4000);$('lt').onclick=()=>{clearInterval(tm);next()}}}
 
 // Project details
