@@ -4,7 +4,12 @@ const fs=require('fs'),U='https://ndifrekeekanem.github.io',day=new Date().toISO
 const {PROJECTS,JOBS,PRS}=new Function(fs.readFileSync('assets/data.js','utf8')+';return{PROJECTS,JOBS,PRS}')();
 const GROUPS=['Products','Machine learning','Dashboards','Blockchain'],MORE=require('./assets/details.js'),LEAD=['amr','news','viction','books','blocra'];
 const AWARDS=['Best Infrastructure Tooling, Buidlathon, for BlocRA','2nd place, Viction Chain Hackathon','Bounty winner, Lagos Web3 Hackathon'];
-const CERTS=[['freeCodeCamp',['Data Analysis with Python','Machine Learning with Python','Scientific Computing with Python','Data Visualization with D3']],['Great Learning Academy',['SQL for Data Science','Data Visualization with Power BI','TensorFlow with Python']]];
+// Certificates: name, year, and a longer official name if the page shows a short one. The page, search data and text profile all use this list.
+const CERTS=[['freeCodeCamp',[['Data Analysis with Python',2023],['Machine Learning with Python',2023],['College Algebra with Python',2024],['Scientific Computing with Python',2023],['Data Visualization with D3',2023],['Front End Development Libraries',2023],['JavaScript Algorithms and Data Structures',2022]]],
+  ['Great Learning Academy',[['SQL for Data Science',2023],['Data Visualization with Power BI',2023],['TensorFlow with Python',2023],['Multivariate Time Series Forecasting in R',2023],['Marketing and Retail Analytics, Advanced',2023]]],
+  ['Kaggle',[['Intermediate Machine Learning',2023],['Intro to Machine Learning',2023]]],
+  ['LinkedIn Learning',[['Learning Data Analytics, Part 2',2023,'Learning Data Analytics Part 2: Extending and Applying Core Knowledge']]]];
+const NCERT=CERTS.reduce((n,[,c])=>n+c.length,0);
 const SKILLS=['Data engineering','Data pipelines','SQL','Python','Rust','TypeScript','On-chain data','Payment data','Dune Analytics','FastAPI','Data analysis','Machine learning','R','Excel','Power BI','Tableau'];
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/ndifreke-ekanem3101/'],['GitHub','https://github.com/Ndifreke000'],['Dune','https://dune.com/ndii'],['X','https://x.com/ndii_ekanem']];
 const SEEK='I am open to data engineering, analytics engineering and data analyst roles, including remote.';
@@ -20,7 +25,7 @@ const save=(f,s)=>{fs.mkdirSync(require('path').dirname(f),{recursive:true});fs.
 // Structured data about me, shared by every page
 const ME={'@type':'Person','@id':U+'/#me',name:'Ndifreke Ekanem',url:U+'/',image:U+'/assets/meet.jpg',description:ABOUT,jobTitle:'Data Engineer',
   alumniOf:{'@type':'CollegeOrUniversity',name:'Kaduna State University'},
-  knowsAbout:SKILLS,award:AWARDS,hasCredential:CERTS.flatMap(([o,c])=>c.map(name=>({'@type':'EducationalOccupationalCredential',name,credentialCategory:'certificate',recognizedBy:{'@type':'Organization',name:o}}))),
+  knowsAbout:SKILLS,award:AWARDS,hasCredential:CERTS.flatMap(([o,c])=>c.map(([n,y,full])=>({'@type':'EducationalOccupationalCredential',name:full||n,dateCreated:String(y),credentialCategory:'certificate',recognizedBy:{'@type':'Organization',name:o}}))),
   seeks:{'@type':'Demand',name:'Data engineering, analytics engineering or data analyst role',description:SEEK},sameAs:LINKS.map(l=>l[1])};
 const SITE={'@type':'WebSite','@id':U+'/#site',url:U+'/',name:'Ndifreke Ekanem',inLanguage:'en',author:{'@id':U+'/#me'}};
 const list={'@type':'ItemList',name:'Projects by Ndifreke Ekanem',numberOfItems:PROJECTS.length,itemListElement:PROJECTS.map((p,i)=>({'@type':'ListItem',position:i+1,url:page(p),name:p.n}))};
@@ -34,6 +39,8 @@ fill('wl',LEAD.map(k=>PROJECTS.find(p=>p.k===k)).map(p=>`<a href="projects/${p.k
 fill('pk',PROJECTS.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${h(p.n)}<small>${h(p.t)}</small></button>`).join(''));
 fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=>`<a class="c" href="projects/${p.k}/" data-open="${p.k}"><small>${h(p.t)}</small><b>${h(p.n)}</b><span>${h(first(p))}</span></a>`).join(''));
 fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'+h(j[3]):''}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
+const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
+fill('CERTS',`<h3 class="big">${NCERT} certificates</h3><div>${[CERTS[0],CERTS[3]].map(certs).join('')}</div><div>${[CERTS[1],CERTS[2]].map(certs).join('')}</div>`);
 save('index.html',s);
 
 // Project pages
@@ -119,7 +126,7 @@ ${AWARDS.map(a=>'- '+a).join('\n')}
 
 ## Certificates
 
-${CERTS.map(([o,c])=>`- ${o}: ${c.join(', ')}`).join('\n')}
+${CERTS.map(([o,c])=>`- ${o}: ${c.map(([n,y,full])=>`${full||n} (${y})`).join('; ')}`).join('\n')}
 
 ## Projects
 

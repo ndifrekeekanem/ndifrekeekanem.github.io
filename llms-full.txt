@@ -85,8 +85,10 @@ BSc Computer Science, Kaduna State University, 2019 to 2023. Studied computer sc
 
 ## Certificates
 
-- freeCodeCamp: Data Analysis with Python, Machine Learning with Python, Scientific Computing with Python, Data Visualization with D3
-- Great Learning Academy: SQL for Data Science, Data Visualization with Power BI, TensorFlow with Python
+- freeCodeCamp: Data Analysis with Python (2023); Machine Learning with Python (2023); College Algebra with Python (2024); Scientific Computing with Python (2023); Data Visualization with D3 (2023); Front End Development Libraries (2023); JavaScript Algorithms and Data Structures (2022)
+- Great Learning Academy: SQL for Data Science (2023); Data Visualization with Power BI (2023); TensorFlow with Python (2023); Multivariate Time Series Forecasting in R (2023); Marketing and Retail Analytics, Advanced (2023)
+- Kaggle: Intermediate Machine Learning (2023); Intro to Machine Learning (2023)
+- LinkedIn Learning: Learning Data Analytics Part 2: Extending and Applying Core Knowledge (2023)
 
 ## Projects
 
