@@ -39,13 +39,13 @@ new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();
 if(location.hash==='#viction'){use('viction');$('try').scrollIntoView()}
 (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{if(!slow){const l=document.createElement('link');l.rel='prefetch';l.href='assets/books.js';document.head.append(l)}});
 
-// Twenty loose sheets that sort themselves into four groups as you scroll
-const CT=['Products','Machine learning','Dashboards','Blockchain'],deck=$('deck'),N=PROJECTS.length,rnd=(i,s)=>{const x=Math.sin(i*91.7+s*47.3)*9999;return x-Math.floor(x)};
+// Loose sheets that sort themselves into four groups as you scroll
+const CT=['Products','Machine learning','Dashboards','Blockchain'],deck=$('deck'),N=PROJECTS.length,R=Math.max(...CT.map(c=>PROJECTS.filter(p=>p.c===c).length)),rnd=(i,s)=>{const x=Math.sin(i*91.7+s*47.3)*9999;return x-Math.floor(x)};
 const labs=[...deck.querySelectorAll('.gl')],cards=[...deck.querySelectorAll('.c')];let DW,DH,w,h,mob,P0=-1,ph=-1;const wk=$('sort');
-const lay=()=>{mob=innerWidth<760;DW=deck.clientWidth;DH=still?Math.max(520,deck.clientHeight):deck.clientHeight;if(still)deck.style.minHeight='560px';const co=mob?2:4;w=DW/co-(mob?8:16);h=mob?(DH-66)/10-6:Math.min(170,(DH-44)/5-10);deck.style.setProperty('--w',w+'px');deck.style.setProperty('--h',h+'px')};
-const place=p=>{for(let i=0;i<N;i++){const c=CT.indexOf(PROJECTS[i].c),k=PROJECTS.slice(0,i).filter(q=>q.c===PROJECTS[i].c).length,e=ease(cl((p-.12-i/N*.3)/.42)),mx=(i*7%N)/(N-1)*(DW-w),my=rnd(i,2)*(DH-h-10),mr=(rnd(i,3)-.5)*44,bx=mob?c%2:c,by=mob?(c<2?0:34+5*(h+6)):0,sx=bx*(DW/(mob?2:4)),sy=by+(mob?28:44)+k*(h+(mob?6:10));
+const lay=()=>{mob=innerWidth<760;DW=deck.clientWidth;DH=still?Math.max(520,deck.clientHeight):deck.clientHeight;if(still)deck.style.minHeight='560px';const co=mob?2:4;w=DW/co-(mob?8:16);h=mob?(DH-66)/(2*R)-6:Math.min(170,(DH-44)/R-10);deck.style.setProperty('--w',w+'px');deck.style.setProperty('--h',h+'px')};
+const place=p=>{for(let i=0;i<N;i++){const c=CT.indexOf(PROJECTS[i].c),k=PROJECTS.slice(0,i).filter(q=>q.c===PROJECTS[i].c).length,e=ease(cl((p-.12-i/N*.3)/.42)),mx=(i*7%N)/(N-1)*(DW-w),my=rnd(i,2)*(DH-h-10),mr=(rnd(i,3)-.5)*44,bx=mob?c%2:c,by=mob?(c<2?0:34+R*(h+6)):0,sx=bx*(DW/(mob?2:4)),sy=by+(mob?28:44)+k*(h+(mob?6:10));
   cards[i].style.transform=`translate(${mx+(sx-mx)*e}px,${my+(sy-my)*e}px) rotate(${mr*(1-e)}deg)`;if(k===0)labs[c].style.transform=`translate(${sx}px,${by}px)`}
- const g=cl((p-.72)/.12);labs.forEach(l=>l.style.opacity=g);const q=p<.3?0:p<.78?1:2;if(q!==ph){ph=q;$('wh').textContent=['Twenty projects, one mess.','Give me a minute.','Sorted.'][q];$('wp').textContent=['Keep scrolling and I will sort them.','Products here, dashboards there.','Click any sheet for the full story.'][q]}};
+ const g=cl((p-.72)/.12);labs.forEach(l=>l.style.opacity=g);const q=p<.3?0:p<.78?1:2;if(q!==ph){ph=q;$('wh').textContent=['Twenty-one projects, one mess.','Give me a minute.','Sorted.'][q];$('wp').textContent=['Keep scrolling and I will sort them.','Products here, dashboards there.','Click any sheet for the full story.'][q]}};
 const prog=()=>still?1:cl((scrollY-wk.offsetTop)/(wk.offsetHeight-innerHeight));let anim=0;
 const tick=()=>{const g=prog(),d=g-P0;P0=P0<0||Math.abs(d)<.0006?g:P0+d*.18;place(P0);anim=P0!==g?requestAnimationFrame(tick):0};
 cards.forEach(c=>c.addEventListener('focus',()=>{if(c.matches(':focus-visible')&&P0<.8&&!still)scrollTo({top:wk.offsetTop+(wk.offsetHeight-innerHeight)*.95})}));

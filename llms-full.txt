@@ -177,6 +177,22 @@ Checks that a payment route is healthy before the money moves.
 - What it shows: Fewer than 20 recent payments always gives a warning, because a perfect record over three payments proves very little. A sudden drop in the last 30 minutes is checked separately, so a good weekly average cannot hide a problem that has just started. 226 people have forked the code.
 - Open on GitHub: https://github.com/Ndifreke000/stellar-insights
 
+### AML Detection Pipeline
+
+Tools: Python and SQL. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/aml/
+
+Finds money laundering patterns in 5 million payments.
+
+- Problem: About one payment in a thousand is laundering, so checking payments at random finds almost nothing.
+- What I did: Built a pipeline that loads payments day by day, sets bad rows aside, builds and tests a warehouse with dbt, then finds suspicious patterns with rules and an XGBoost model.
+- Result: On days it had never seen, 99 of its top 100 alerts were laundering. Simply picking the largest payments got 0.
+- Limit: The data is synthetic, from IBM. At its normal setting the model still misses 54% of the laundering.
+- Data: 5,078,345 payments between 515,088 accounts, made by IBM to look like real banking. 5,177 of them are laundering. No real people are in it.
+- Steps: Split the file into days and loaded each day so that running it twice changes nothing. Built a warehouse in DuckDB with dbt. If a data test fails, nothing after it runs. Wrote rules for four patterns: cycles, many-to-one, one-to-many, and money that splits and joins again. Trained a model on the first days, tuned it on the next, and tested it once on the last two.
+- What I would do next: Run the daily Airflow schedule, which is written but not yet tested. Find the patterns the rules miss, such as long chains.
+- What it shows: Three of the four rules were right on all 62 alerts they raised on unseen days. The many-to-one rule was right only 31 times out of 170, because busy accounts look the same. After 10 September ordinary payments stop but laundering goes on. Testing there would look brilliant for the wrong reason, so I left those days out.
+- Open on GitHub: https://github.com/Ndifreke000/aml-detection-pipeline
+
 ### Fake News Classifier
 
 Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/news/

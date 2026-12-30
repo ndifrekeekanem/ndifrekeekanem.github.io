@@ -20,6 +20,7 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 
 ## Machine learning
 
+- [AML Detection Pipeline](https://ndifrekeekanem.github.io/projects/aml/): Python and SQL. Finds money laundering patterns in 5 million payments.
 - [Fake News Classifier](https://ndifrekeekanem.github.io/projects/news/): Python. Tells whether a text is written like real or fake news.
 - [KNN Book Recommender](https://ndifrekeekanem.github.io/projects/books/): Python. Finds your next book from what similar readers liked.
 - [Strike Sentiment NLP](https://ndifrekeekanem.github.io/projects/asuu/): Python. What 10,000 tweets said about the university strike.
