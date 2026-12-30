@@ -31,7 +31,7 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 - [ASUU strike sentiment](https://ndifrekeekanem.github.io/projects/asuu/): Python. What 10,000 tweets said about the university strike.
 - [Book recommender](https://ndifrekeekanem.github.io/projects/books/): Python. Finds your next book from what similar readers liked.
 - [Odd transaction finder](https://ndifrekeekanem.github.io/projects/starknet/): Python. Picks out unusual transactions on Starknet.
-- [Fake news checker](https://ndifrekeekanem.github.io/projects/news/): Python. Five models compared on 79,000 news articles.
+- [Fake news checker](https://ndifrekeekanem.github.io/projects/news/): Python. Tells whether a text is written like real or fake news.
 - [Medical data report](https://ndifrekeekanem.github.io/projects/medical/): R. Which factors matter most in patient data.
 
 ## Dashboards

@@ -121,7 +121,7 @@ Tells payout apps whether a payment route is healthy enough to pay on right now.
 - Result: One request returns proceed, caution, hold or unknown, with the reason for each check and up to three other routes. The code is open source.
 - Limit: It judges recent payments, so it cannot promise that the next one will succeed. It leaves speed out of the decision, because that is not measured from settlement data yet.
 - Data: Recent payments on each corridor, which is a pair of currencies on the Stellar network, and the money available to swap between them.
-- Steps: Score each corridor from 0 to 100: success rate counts for 35%, speed 20%, liquidity 20%, steady volume 15% and activity 10%. Before a payment, check four things: success rate, the size of the payment against the money available, how many recent payments there are, and the score. Turn the checks into one answer. Any failure means hold, any warning means caution, and otherwise proceed. If the answer is not a clear yes, rank up to three other routes to the same currency.
+- Steps: Score each corridor from 0 to 100: success rate counts for 60%, the money moved 20% and the number of payments 20%. Before a payment, check four things: success rate, the size of the payment against the money available, how many recent payments there are, and the score. Turn the checks into one answer. Any failure means hold, any warning means caution, and otherwise proceed. If the answer is not a clear yes, rank up to three other routes to the same currency.
 - What it shows: Fewer than 20 recent payments always gives a warning, because a perfect record over three payments proves very little. A sudden drop in the last 30 minutes is checked separately, so a good weekly average cannot hide a problem that has just started. 226 people have forked the code.
 - Open on GitHub: https://github.com/Ndifreke000/stellar-insights
 
@@ -148,12 +148,12 @@ Tools: TypeScript. Type: Products. Page: https://ndifrekeekanem.github.io/projec
 Watches the health of a storage network.
 
 - Problem: People who run storage nodes need to know when one is failing.
-- What I did: Built a dashboard for node health, performance and network status, with a Rust server that collects the data.
-- Result: The dashboard is online, and the code is public.
-- Limit: Its data server is not answering at the moment, so the page opens without node data.
-- Data: Each storage node reports whether it is up, how fast it answers and how much space it has.
-- Steps: A Rust server finds the nodes and collects their numbers. Each node gets a health score that weighs how often it is up, how steady it is and how quickly it answers. Rules turn the scores into alerts: a node that goes offline, or one that is more than 2.5 times slower than average. The dashboard lets operators search, filter and compare nodes, and estimate their earnings.
-- What it shows: Comparing a node with the network average works better than a fixed limit, because it still works when the whole network slows down.
+- What I did: Built a dashboard for node health, performance and network status, with a small function that collects the data from the network.
+- Result: It is online and reading the real network. On 30 December 2026 it showed 94 nodes.
+- Limit: Alerts run only while the page is open. If the network cannot be reached, it shows sample data and says so.
+- Data: The Xandeum storage nodes report when they were last seen, how long they have been up and how much space they use. The site measures how fast they answer.
+- Steps: A small function in the site finds the nodes and collects their numbers. Each node gets a health score: how long it has been up counts for 40%, whether it is online 35% and how quickly it answers 25%. Rules turn the numbers into alerts, such as a node that goes offline, is nearly full, or answers 2.5 times slower than average. The dashboard lets operators search, filter and compare nodes. An earnings calculator uses example rates.
+- What it shows: An early version showed alerts for 37 of 94 nodes. Most came from lost messages and restarted nodes, not real faults. After I fixed the rules, it was 0 to 2. Comparing a node with the network average still works when the whole network slows down, so I use it together with fixed limits.
 - Open the site: https://xandeum-observer.vercel.app
 - Open on GitHub: https://github.com/Ndifreke000/xandeum-observer
 
@@ -299,15 +299,15 @@ Picks out unusual transactions on Starknet.
 
 Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/news/
 
-Five models compared on 79,000 news articles.
+Tells whether a text is written like real or fake news.
 
 - Problem: False stories spread faster than people can check them.
-- What I did: Compared five models, from logistic regression to BERT, and put the smallest one behind a web app.
-- Result: BERT reached 90% accuracy. The small model in the app reaches 69.5% and is only 258 KB.
-- Limit: The small model is strict and marks many real articles as fake. It is a teaching tool, not a fact checker.
-- Data: About 79,000 articles from a public Kaggle set: roughly 35,000 real and 44,000 fake.
-- Steps: Joined the two files, labelled them and cleaned the text. Trained five models, from logistic regression to BERT. Compared how often each one was right, and how large it was. Put the smallest network behind an API and built a web page for it.
-- What it shows: BERT was right most often, at 90%, but it is far too heavy for a free server. The random forest reached 85% and the support vector machine 81%. The network in the app is only 258 KB and is right 69.5% of the time. Small size has a price.
+- What I did: Compared five models in a notebook, then trained a small one for the web app and tested it on articles it had never seen.
+- Result: The small model is right on 92.8% of 13,569 unseen articles. My first version managed 69.5%.
+- Limit: It judges writing style, not truth. When a group of propaganda articles was left out of training, it found only 70% of them.
+- Data: About 79,000 articles from a public Kaggle set, roughly 35,000 real and 44,000 fake. After removing repeats, the current model trained on 54,577 and was tested on 13,569 others.
+- Steps: Joined the two files, labelled them and removed articles that appear twice. Compared five models in a notebook. Cleaned real and fake articles the same way, so that spelling marks could not give the answer away. Trained a small model on 20,000 words, put it behind an API and built a web page for it.
+- What it shows: The current model is right 92.8% of the time on full articles, and 87.2% when it sees only the first 25 words. One try reached 95.8%, but it was cheating. The fake articles had lost their apostrophes, and the model had noticed. I fixed that and kept the lower number. In the first version, 19% of the test articles were also in the training set.
 - Open on GitHub: https://github.com/Ndifreke000/model-playground
 
 ### Medical data report
