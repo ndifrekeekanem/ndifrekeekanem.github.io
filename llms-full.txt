@@ -241,12 +241,12 @@ Tools: TypeScript. Type: Blockchain. Page: https://ndifrekeekanem.github.io/proj
 A prototype for asking a blockchain questions in plain English.
 
 - Problem: Raw blockchain records mean little to people who do not write code.
-- What I did: Designed an explorer for the Celo network with an AI question box, using React, a Rust server and AI coding tools.
-- Result: The site and its dashboard screens are online, and the code is public.
-- Limit: It is a prototype. Its data server is switched off, so the numbers on the dashboard are samples.
-- Data: Blocks and transactions from the Celo network: block number, sender, receiver, value and fee.
-- Steps: Designed an explorer for blocks and transactions. Added a question box that passes the question and the matching records to a language model. Added pages for contracts, security and prices. Wrote the server in Rust and the site in React, with help from AI coding tools.
-- What it shows: An answer is only as good as the records behind it. That is why the demo above shows the matching rows beside the answer.
+- What I did: Built an explorer for the Celo network with a question box, using React, TypeScript and AI coding tools.
+- Result: It is online and reads the live network. Every answer comes with the records behind it.
+- Limit: It is a prototype. It answers a short list of questions with fixed rules, and looks only at the 10 newest blocks.
+- Data: Blocks, transactions, balances and contract facts from the public Celo node, read when you ask. The CELO price comes from CoinGecko.
+- Steps: Made the browser read Celo directly, so the site needs no server or key. Added a question box that uses fixed rules to find the matching records. Added pages for blocks, transactions, contracts and the price. Made it show a clear error and a retry button when a source does not answer.
+- What it shows: An answer is only as good as the records behind it. That is why the matching rows always appear under the answer. The first version showed made-up results when its server was off. I removed them all. It covers about 10 seconds of activity at a time, because Celo adds a block every second.
 - Open the site: https://celo-insight-engine.vercel.app
 - Open on GitHub: https://github.com/Ndifreke000/celo-insight-engine
 
