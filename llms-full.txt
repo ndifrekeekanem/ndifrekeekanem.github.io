@@ -3,7 +3,7 @@
 Ndifreke Ekanem is a data engineer who builds pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
 
 Website: https://ndifrekeekanem.github.io/
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 ## Looking for
 
@@ -198,10 +198,10 @@ Do new blockchain users come back? 2nd place, Viction Chain Hackathon.
 - Result: 2nd place at the Viction Chain Hackathon.
 - Limit: One person can own many addresses, so addresses are not the same as people.
 - Data: Public transactions on the Viction chain from November 2024 to January 2025, read through Dune.
-- Steps: Started with overall health: transactions, active addresses and contracts in use. Counted new addresses each week. Grouped addresses by the week they arrived, then measured how many came back in each later week. Looked at transaction sizes, the most active addresses and the busiest hours.
-- What it shows: Active addresses peaked at 90,689 in the week of 18 November. Contract use jumped in the week of 6 January. No hour strayed more than 17% from its usual level on the day I checked. The biggest gap was 14:00 UTC, at 16.3% below.
+- Steps: Started with overall health: transactions, active addresses and the addresses that received them. Counted new addresses each week. Grouped addresses by the week they arrived, then measured how many came back in each later week. Looked at transaction sizes, the most active addresses and the busiest hours.
+- What it shows: Active addresses peaked at 90,689 in the week of 18 November. The number of addresses receiving transactions jumped in the week of 6 January. No hour strayed more than 17% from its usual level on the day I checked. The biggest gap was 14:00 UTC, at 16.3% below.
 - Open the dashboard: https://dune.com/ndii/viction-dashboard-on-dune
-- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/victon
+- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/viction
 
 ### Starknet activity
 
@@ -210,14 +210,14 @@ Tools: SQL. Type: Blockchain. Page: https://ndifrekeekanem.github.io/projects/fl
 Shows whether a busy day is real growth or just a spike.
 
 - Problem: Daily totals jump around, so one busy day is easily mistaken for growth.
-- What I did: Wrote the queries behind a public Dune dashboard: transactions per block, moving averages, the busiest addresses and contract upgrades.
+- What I did: Wrote the queries behind a public Dune dashboard: transactions per block with a moving average, plus queries for the busiest addresses, the most called functions and contract upgrades.
 - Result: Anyone can open the dashboard and see each day beside its three-day average and its change from the day before.
-- Limit: It looks only at the last 7 to 30 days, so it cannot show long trends.
-- Data: Starknet tables on Dune: blocks, transactions, calls and events. The queries look at the last 7 or 30 days.
-- Steps: Average transactions per block for each day, with a three-day moving average and the change from the day before. Each address and its share of the day, to see whether a few addresses make most of the traffic. The most used types of call, with their average, peak and lowest day. Contracts that announced an upgrade, and when they last did it.
-- What it shows: One busy day can look like growth. Putting the three-day average beside it shows whether the rise lasts. Showing each address as a share of the day makes heavy users stand out in a way that totals do not.
+- Limit: I corrected three of the four queries in December 2026, and the dashboard may still run the first versions. Most look at only 7 to 30 days.
+- Data: Starknet tables on Dune: blocks, transactions, calls and events. Three queries look at the last 7 or 30 days, and the upgrade query reads the full history.
+- Steps: Average transactions per block for each day, with a three-day moving average and the change from the day before. Each address and its share of the day, to see whether a few addresses make most of the traffic. The most called functions, with their average, peak and lowest day. Contracts that announced an upgrade, and when they last did it.
+- What it shows: One busy day can look like growth. Putting the three-day average beside it shows whether the rise lasts. When I went back to the first versions, three of the four queries did not measure what their names said. I corrected them and added tests.
 - Open the dashboard: https://dune.com/ndii/token-flow-analyzer-monitoring-starknet-transfer-patterns
-- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation
+- Read the SQL: https://github.com/Ndifreke000/Dune-SQL-Queries-Analysis-and-Interpretation/tree/main/starknet
 
 ### Art/Peace activity
 
@@ -259,10 +259,10 @@ What 10,000 tweets said about the university strike.
 - Problem: The strike filled Twitter with opinions, far too many to read one by one.
 - What I did: Cleaned 10,000 tweets, labelled their sentiment with VADER, trained a support vector machine and grouped the tweets into five topics.
 - Result: The model matched the labels on 92% of 2,000 test tweets.
-- Limit: VADER made the labels, not people, and it was not designed for Nigerian English or Pidgin.
+- Limit: VADER made the labels, not people. It counts the word strike as negative, and it was not designed for Nigerian English or Pidgin.
 - Data: 10,000 tweets about the ASUU university strike. The site never shows a tweet or a username.
 - Steps: Cleaned the text: lower case, no links, no common words, and only words of 4 to 25 letters. Labelled each tweet with VADER, a word list that scores mood from -1 to 1. Turned the words into numbers with TF-IDF and trained a support vector machine on 8,000 tweets. Tested it on the other 2,000. Grouped all the tweets into five topics.
-- What it shows: Of the 2,000 test tweets, 1,070 were negative, 544 positive and 386 neutral. The strike and money sat in the same topic, close to words about students and school. Exams, results and admission formed a topic of their own.
+- What it shows: Of the 2,000 test tweets, 1,070 were negative, 544 positive and 386 neutral. Always guessing negative would match 53.5% of the labels, against 92% for the model. VADER counts the word strike as negative, so some plain news about the strike was labelled negative too. The strike and money sat in the same topic, close to words about students and school. Exams, results and admission formed a topic of their own.
 - Open on GitHub: https://github.com/Ndifreke000/Sentiment-Analysis-of-students-during-ASUU-Strike-in-Nigeria
 
 ### Book recommender
