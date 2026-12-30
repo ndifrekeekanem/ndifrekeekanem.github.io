@@ -10,7 +10,7 @@ const LAPTOP = {
     { title: 'Rows of data', bars: [['Tweets', 10000], ['Ratings', 12425], ['Blocks', 38760], ['News', 68146]] },
     { title: 'Right in top alerts', bars: [['10', 10], ['50', 49], ['100', 99], ['200', 194]] },
     { title: 'Merged code, 2026', bars: [['Q1', 121], ['Q2', 48], ['Q3', 43], ['Q4', 38]] },
-    { title: 'Projects by tool', bars: [['Rust', 3], ['SQL', 5], ['TS', 5], ['Python', 8]] },
+    { title: 'Projects by tool', bars: [['Rust', 3], ['SQL', 5], ['TS', 5], ['Python', 7]] },
     { title: 'Projects a year', bars: [['2023', 18], ['2024', 26], ['2025', 50], ['2026', 125]] }
   ]
 };

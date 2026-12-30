@@ -239,21 +239,6 @@ What 10,000 tweets said about the university strike.
 - What it shows: Of the 2,000 test tweets, 1,070 were negative, 544 positive and 386 neutral. Always guessing negative would match 53.5% of the labels, against 92% for the model. VADER counts the word strike as negative, so some plain news about the strike was labelled negative too. The strike and money sat in the same topic, close to words about students and school. Exams, results and admission formed a topic of their own.
 - Open on GitHub: https://github.com/Ndifreke000/strike-sentiment-nlp
 
-### Starknet Anomaly Detector
-
-Tools: Python. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/starknet/
-
-Picks out unusual transactions on Starknet.
-
-- Problem: A network handles thousands of transactions an hour, and nobody can read them all to find the strange ones.
-- What I did: Built a Python pipeline that fetches blocks, cleans them, trains an Isolation Forest and charts what stands out.
-- Result: On 3,535 real transactions from one day, 66 were marked as unusual every time I repeated the test.
-- Limit: Nobody has labelled these transactions, so I cannot give an accuracy. Unusual does not mean harmful.
-- Data: 3,535 real transactions from 1,200 Starknet blocks, spread over 24 hours on 28 and 29 December 2026. The first version used 521 transactions from 20 blocks in August 2025, and the demo above shows that run.
-- Steps: Read the blocks from public Starknet nodes, and move to a second node when one fails. Turned each transaction into 12 numbers, such as its size, the calls it packs, the gas it uses and how active its sender is. Trained an Isolation Forest with 1,000 trees. It separates the points that are easy to split from the rest. Trained it again from 10 other starting points, to see which marks stay. Wrote a report, a chart and a list with the main reason for each mark.
-- What it shows: I set it to mark the top 2%, which is 71 transactions. The number is my choice. The reasons are what matter. 66 of them were marked every time. Another 14 came and went. The most common reason was many calls packed into one transaction. In the first version, the hour was the same for every transaction, so it added nothing. I replaced it.
-- Open on GitHub: https://github.com/Ndifreke000/starknet-anomaly-detector
-
 ### Clinical Factor Analysis
 
 Tools: R. Type: Machine learning. Page: https://ndifrekeekanem.github.io/projects/medical/
