@@ -362,11 +362,11 @@ What makes one store sell more than another.
 
 - Problem: A shop can change its price, its shelf position or its advertising, but rarely knows which one matters most.
 - What I did: Built an interactive dashboard for 400 stores and trained a decision tree to rank what drives sales.
-- Result: Shelf position matters most. Stores with a good one sell almost twice as much as stores with a bad one.
-- Limit: It is a public teaching data set, not a real company. It shows a link, not proof that moving a product raises sales.
-- Data: A teaching set of 400 stores that sell the same product, with the price, shelf position, advertising and local details of each one. The stores are not real companies.
+- Result: Shelf position and price matter most. Stores with a good position sell almost twice as much as stores with a bad one.
+- Limit: It is a simulated teaching data set, not a real company. It shows a link, not proof that moving a product raises sales.
+- Data: Carseats, a public teaching set of 400 simulated stores that sell the same product, with the price, shelf position, advertising and local details of each one. The stores are not real companies.
 - Steps: Split the stores into low, medium and high sales. Charted sales against price, shelf position, advertising and income. Trained a decision tree on 280 stores, trying 160 combinations of settings, and kept 120 stores for testing. Put the charts on one interactive dashboard, with a page for trying your own numbers.
-- What it shows: Shelf position matters most. Stores with a good position sell 10.2 thousand units on average, against 5.5 thousand for a bad one. Price comes next. With a good position, stores priced under 90 sell 12.4 thousand, and those at 130 or more sell 8.7 thousand. A good position at a high price still beats a bad position at a low price, but only just: 8.7 against 8.2 thousand.
+- What it shows: Shelf position came first for the decision tree. Stores with a good position sell 10.2 thousand units on average, against 5.5 thousand for a bad one. Price came first for the simpler linear model. A simple model also named the right sales group more often, 74% of the time against 57% for the tree. With a good position, stores priced under 90 sell 12.4 thousand, and those at 130 or more sell 8.7 thousand. A good position at a high price still beats a bad position at a low price, but only just: 8.7 against 8.2 thousand.
 - Open on GitHub: https://github.com/Ndifreke000/Ene-s-AI-Growth-Logic
 
 ### Airbnb prices
