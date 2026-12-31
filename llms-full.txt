@@ -73,6 +73,12 @@ Jan 2022 to Jul 2022.
 
 Merged pull requests in other people's projects: https://github.com/search?q=author%3ANdifreke000+type%3Apr+is%3Amerged+-user%3ANdifreke000&type=pullrequests
 
+- StellarSwipe (2026): Made search indexing continue from where it stopped after a crash, report every record that failed, and avoid sending the same notification twice. https://github.com/AgesEmpire/StellarSwipe-Backends/pull/1393
+- Nexus Health (2026): On a team project I help run, connected a Python machine learning service to Postgres, so its models can train from database tables. The training data is synthetic. https://github.com/NexusHealthAll/nexus/pull/10
+- Dupdapp (2026): Wrote the SQL analytics for a payments service: revenue, trends, success rates and settlement times. https://github.com/dupdab/dupdapp_stellar/pull/105
+- VaultDAO (2026): Built spending forecasts with a likely range, and alerts for unusual amounts, busy periods and new recipients. https://github.com/NovaGrids/VaultDAO/pull/111
+- LyricsFlip (2025): Built a Python demand forecast with a random forest, and used it to work out when to reorder stock. It runs on sample data. https://github.com/songifi/lyricsflip_inventory/pull/58
+
 ## Education
 
 BSc Computer Science, Kaduna State University, 2019 to 2023. Studied computer science, and worked as an intern at CoLab Kaduna during the degree.

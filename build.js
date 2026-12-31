@@ -15,6 +15,12 @@ const SKILLS=['Data science','Data engineering','Data pipelines','SQL','Python',
 const LEARN=[['Data engineering',[['Daily pipelines with Airflow'],['Live data with Kafka'],['Cloud warehouses with BigQuery']]],
   ['Big data',[['Hadoop','Used before'],['Spark']]],
   ['AI engineering',[['Apps built on language models'],['Testing AI answers']]]];
+// Five merged pull requests closest to data work, 2025 to now: project, link, year, what I did.
+const MERGED=[['StellarSwipe','https://github.com/AgesEmpire/StellarSwipe-Backends/pull/1393',2026,'Made search indexing continue from where it stopped after a crash, report every record that failed, and avoid sending the same notification twice.'],
+  ['Nexus Health','https://github.com/NexusHealthAll/nexus/pull/10',2026,'On a team project I help run, connected a Python machine learning service to Postgres, so its models can train from database tables. The training data is synthetic.'],
+  ['Dupdapp','https://github.com/dupdab/dupdapp_stellar/pull/105',2026,'Wrote the SQL analytics for a payments service: revenue, trends, success rates and settlement times.'],
+  ['VaultDAO','https://github.com/NovaGrids/VaultDAO/pull/111',2026,'Built spending forecasts with a likely range, and alerts for unusual amounts, busy periods and new recipients.'],
+  ['LyricsFlip','https://github.com/songifi/lyricsflip_inventory/pull/58',2025,'Built a Python demand forecast with a random forest, and used it to work out when to reorder stock. It runs on sample data.']];
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/ndifreke-ekanem3101/'],['GitHub','https://github.com/Ndifreke000'],['Dune','https://dune.com/ndii'],['X','https://x.com/ndii_ekanem']];
 const SEEK='I am open to data science, data engineering and analytics roles, including remote.';
 const ABOUT='Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.';
@@ -46,6 +52,7 @@ fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'
 const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
 fill('CERTS',`<h3 class="big">${NCERT} certificates</h3>${CERTS.map(c=>`<div>${certs(c)}</div>`).join('')}`);
 fill('LEARN',`<h3 class="big">Learning in 2027</h3>${LEARN.map(([a,t])=>`<div><h4>${a}</h4><ul>${t.map(([n,x])=>`<li>${n}${x?`<span>${x}</span>`:''}</li>`).join('')}</ul></div>`).join('')}`);
+fill('MERGED',`<ul class="prl">${MERGED.map(([n,u,y,d])=>`<li><a href="${u}"><b>${n}</b><span>${d}</span><small>${y}</small></a></li>`).join('')}</ul>`);
 save('index.html',s);
 
 // Project pages
@@ -120,6 +127,8 @@ ${SKILLS.join(', ')}
 ${JOBS.filter(j=>!j[5]).map(j=>`### ${j[2]}, ${j[1]}\n\n${j[0]}.${j[3]?' '+j[3]+'.':''}\n\n${j[4].map(x=>'- '+x).join('\n')}`).join('\n\n')}
 
 Merged pull requests in other people's projects: ${PRS}
+
+${MERGED.map(([n,u,y,d])=>`- ${n} (${y}): ${d} ${u}`).join('\n')}
 
 ## Education
 
