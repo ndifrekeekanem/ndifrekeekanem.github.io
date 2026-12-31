@@ -23,7 +23,7 @@ const ABOUT='Ndifreke Ekanem is a data scientist moving into data engineering, w
 
 const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;
-const abs=l=>l[0]==='#'?U+'/'+l:l,page=p=>`${U}/projects/${p.k}/`,first=p=>p.s.match(/^.*?\.(?= |$)/)?.[0]||p.s;
+const abs=l=>l[0]==='#'?U+'/'+l:l,page=p=>`${U}/projects/${p.k}/`,first=p=>p.s.match(/^.*?[.?](?= |$)/)?.[0]||p.s;
 const cut=(s,n=158)=>s.length<=n?s:s.slice(0,s.lastIndexOf(' ',n-1)).replace(/[,.;:]$/,'')+'…';
 const size=f=>{const b=fs.readFileSync(f),t=b.toString('latin1',12,16);return t==='VP8X'?[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1]:t==='VP8L'?[(b.readUInt32LE(21)&16383)+1,(b.readUInt32LE(21)>>14&16383)+1]:[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383]};
 const save=(f,s)=>{fs.mkdirSync(require('path').dirname(f),{recursive:true});fs.writeFileSync(f,s)};
@@ -43,7 +43,8 @@ fill('ld',ld({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','
   {'@type':'VideoObject',name:'Meet Ndifreke Ekanem in 50 seconds',description:'An animated introduction to Ndifreke Ekanem: past projects and the roles of interest.',thumbnailUrl:U+'/assets/meet.jpg',contentUrl:U+'/assets/meet.mp4',uploadDate:'2026-12-29T12:33:47+01:00',duration:'PT51S'}]}));
 fill('wl',LEAD.map(k=>PROJECTS.find(p=>p.k===k)).map(p=>`<a href="projects/${p.k}/" data-open="${p.k}">${h(p.n)}</a>`).join(''));
 fill('pk',PROJECTS.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${h(p.n)}<small>${h(p.t)}</small></button>`).join(''));
-fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=>`<a class="c" href="projects/${p.k}/" data-open="${p.k}"><small>${h(p.t)}</small><b>${h(p.n)}</b><span>${h(first(p))}</span></a>`).join(''));
+const PX=require('./pics.js');
+fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`+PROJECTS.filter(p=>p.c===c).map(p=>`<a class="c" href="projects/${p.k}/" data-open="${p.k}"><svg viewBox="0 0 100 80" aria-hidden="true"><g class="q0">${PX[p.k][0]}</g><g class="q1">${PX[p.k][1]}</g></svg><span class="tx"><small>${h(p.t)}</small><b>${h(p.n)}</b><i>${h(first(p))}</i></span></a>`).join('')).join(''));
 fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'+h(j[3]):''}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
 const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
 fill('CERTS',`<h3 class="big">${NCERT} certificates</h3>${CERTS.map(c=>`<div>${certs(c)}</div>`).join('')}`);
