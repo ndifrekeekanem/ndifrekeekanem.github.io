@@ -15,12 +15,8 @@ const SKILLS=['Data science','Data engineering','Data pipelines','SQL','Python',
 const LEARN=[['Data engineering',[['Daily pipelines with Airflow'],['Live data with Kafka'],['Cloud warehouses with BigQuery']]],
   ['Big data',[['Hadoop','Used before'],['Spark']]],
   ['AI engineering',[['Apps built on language models'],['Testing AI answers']]]];
-// Five merged pull requests closest to data work: project, link, year, what I did. Only projects with an open source licence.
-const MERGED=[['StellarSwipe','https://github.com/AgesEmpire/StellarSwipe-Backends/pull/1393',2026,'Made search indexing continue from where it stopped after a crash, report every record that failed, and avoid sending the same notification twice.'],
-  ['VaultDAO','https://github.com/NovaGrids/VaultDAO/pull/111',2026,'Built spending forecasts with a likely range, and alerts for unusual amounts, busy periods and new recipients.'],
-  ['Boxmeout','https://github.com/Netwalls/BOXMEOUT_STELLA/pull/32',2026,'Designed the first Postgres database: 12 tables, transactions that undo themselves on failure, and 38 tests.'],
-  ['PrediFi','https://github.com/Web3Novalabs/predifi/pull/1416',2026,'Added Postgres tables and indexes for faster queries, and a payout step that cannot pay the same reward twice.'],
-  ['Xelma','https://github.com/TevaLabs/Xelma-Blockchain/pull/55',2026,'Made the system check incoming price data, and reject it when it is more than 5 minutes old or belongs to the wrong round.']];
+// Five merged pull requests closest to data work. Only projects with an open source licence.
+const PULLS=new Function(fs.readFileSync('assets/pulls.js','utf8').split("\nif(typeof document")[0]+';return PULLS')();
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/ndifreke-ekanem3101/'],['GitHub','https://github.com/Ndifreke000'],['Dune','https://dune.com/ndii'],['X','https://x.com/ndii_ekanem']];
 const SEEK='I am open to data science, data engineering and analytics roles, including remote.';
 const ABOUT='Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.';
@@ -52,7 +48,14 @@ fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'
 const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
 fill('CERTS',`<h3 class="big">${NCERT} certificates</h3>${CERTS.map(c=>`<div>${certs(c)}</div>`).join('')}`);
 fill('LEARN',`<h3 class="big">Learning in 2027</h3>${LEARN.map(([a,t])=>`<div><h4>${a}</h4><ul>${t.map(([n,x])=>`<li>${n}${x?`<span>${x}</span>`:''}</li>`).join('')}</ul></div>`).join('')}`);
-fill('MERGED',`<ul class="prl">${MERGED.map(([n,u,y,d])=>`<li><a href="${u}"><b>${n}</b><span>${d}</span><small>${y}</small></a></li>`).join('')}</ul>`);
+// Small pictures for the sheets: .q0 shows before the merge, .q1 after it
+const dot=(i,c,r=5)=>`<circle cx="${12+i%10*19.5}" cy="${14+Math.floor(i/10)*21}" r="${r}" fill="${c}"/>`,PIC={
+  swipe:['<rect x="4" y="36" width="192" height="26" fill="#e3e5ea"/><rect x="4" y="36" width="115" height="26" fill="#ff6a3d"/><path d="M119 26v46" stroke="#0f1220" stroke-width="4"/><path d="M112 88H14m10-9-10 9 10 9" fill="none" stroke="#0f1220" stroke-width="3"/>','<rect x="4" y="36" width="115" height="26" fill="#8b90a3"/><rect x="119" y="36" width="77" height="26" fill="#1f2f86"/><path d="M84 90l12 11 22-25" fill="none" stroke="#1f2f86" stroke-width="5"/>'],
+  vault:['<path d="M6 78l24-12 24 6 24-20 24 8 22-14" fill="none" stroke="#8b90a3" stroke-width="4"/><path d="M4 100h192" stroke="#c9cbd0" stroke-width="2"/>','<path d="M124 46l70-34v52z" fill="#1f2f86" opacity=".18"/><path d="M6 78l24-12 24 6 24-20 24 8 22-14" fill="none" stroke="#1f2f86" stroke-width="4"/><path d="M124 46l70-12" stroke="#1f2f86" stroke-width="4" stroke-dasharray="4 6"/><circle cx="78" cy="52" r="8" fill="#ff6a3d"/><path d="M4 100h192" stroke="#c9cbd0" stroke-width="2"/>'],
+  box:['<rect x="30" y="12" width="140" height="84" fill="none" stroke="#8b90a3" stroke-width="3" stroke-dasharray="7 7"/><path d="M50 36h70M50 54h90M50 72h50" stroke="#c9cbd0" stroke-width="5"/>','<rect x="30" y="12" width="140" height="24" fill="#1f2f86"/><rect x="30" y="42" width="140" height="24" fill="#1f2f86"/><rect x="30" y="72" width="140" height="24" fill="#1f2f86"/><path d="M44 24h40M44 54h64M44 84h52" stroke="#fff" stroke-width="4"/>'],
+  predifi:[Array.from({length:50},(_,i)=>dot(i,'#ff6a3d')).join(''),Array.from({length:50},(_,i)=>[7,22,31,45].includes(i)?dot(i,'#1f2f86',8):dot(i,'#d5d8e0')).join('')],
+  xelma:['<circle cx="44" cy="54" r="30" fill="none" stroke="#ff6a3d" stroke-width="5"/><path d="M44 36v18l13 9" fill="none" stroke="#ff6a3d" stroke-width="5"/><path d="M90 54h92m-14-12 14 12-14 12" fill="none" stroke="#0f1220" stroke-width="4"/>','<circle cx="44" cy="54" r="30" fill="none" stroke="#8b90a3" stroke-width="5"/><path d="M44 36v18l13 9" fill="none" stroke="#8b90a3" stroke-width="5"/><path d="M90 54h34" stroke="#8b90a3" stroke-width="4"/><path d="M134 14v80" stroke="#1f2f86" stroke-width="12"/><path d="M158 42l24 24m0-24-24 24" stroke="#1f2f86" stroke-width="5"/>']};
+fill('PULLS',PULLS.map(p=>`<a class="pc" href="${p.u}" data-pull="${p.k}"><small>${h(p.t)}</small><b>${h(p.n)}</b><svg viewBox="0 0 200 108" aria-hidden="true"><g class="q0">${PIC[p.k][0]}</g><g class="q1">${PIC[p.k][1]}</g></svg><span>${h(p.s)}</span></a>`).join(''));
 save('index.html',s);
 
 // Project pages
@@ -128,7 +131,7 @@ ${JOBS.filter(j=>!j[5]).map(j=>`### ${j[2]}, ${j[1]}\n\n${j[0]}.${j[3]?' '+j[3]+
 
 Merged pull requests in other people's projects: ${PRS}
 
-${MERGED.map(([n,u,y,d])=>`- ${n} (${y}): ${d} ${u}`).join('\n')}
+${PULLS.map(p=>`### ${p.n}, merged ${p.d}\n\n${p.what} ${p.u}\n\n- Before: ${p.before}\n- After: ${p.after}\n- How it works: ${p.how.join(' ')}\n- Parts: ${p.arch.map(a=>a[0]+(a[2]?' (mine)':'')).join(', ')}\n- Limit: ${p.limit}`).join('\n\n')}
 
 ## Education
 

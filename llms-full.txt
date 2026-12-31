@@ -73,11 +73,55 @@ Jan 2022 to Jul 2022.
 
 Merged pull requests in other people's projects: https://github.com/search?q=author%3ANdifreke000+type%3Apr+is%3Amerged+-user%3ANdifreke000&type=pullrequests
 
-- StellarSwipe (2026): Made search indexing continue from where it stopped after a crash, report every record that failed, and avoid sending the same notification twice. https://github.com/AgesEmpire/StellarSwipe-Backends/pull/1393
-- VaultDAO (2026): Built spending forecasts with a likely range, and alerts for unusual amounts, busy periods and new recipients. https://github.com/NovaGrids/VaultDAO/pull/111
-- Boxmeout (2026): Designed the first Postgres database: 12 tables, transactions that undo themselves on failure, and 38 tests. https://github.com/Netwalls/BOXMEOUT_STELLA/pull/32
-- PrediFi (2026): Added Postgres tables and indexes for faster queries, and a payout step that cannot pay the same reward twice. https://github.com/Web3Novalabs/predifi/pull/1416
-- Xelma (2026): Made the system check incoming price data, and reject it when it is more than 5 minutes old or belongs to the wrong round. https://github.com/TevaLabs/Xelma-Blockchain/pull/55
+### StellarSwipe, merged 18 October 2026
+
+Made a long re-index job save its place after every batch, so a crash does not send it back to the start. It also reports every record that failed, and stops one event sending two notifications. https://github.com/AgesEmpire/StellarSwipe-Backends/pull/1393
+
+- Before: The job only kept its place in memory. If the server stopped at record 600, the next run started again from 0.
+- After: After every 100 records the job writes its place to a Postgres table. The next run reads that table and carries on.
+- How it works: Read the next 100 records. Write "600 of 1,000" to the checkpoint table. On a new start, look up the last place. If the number of records has changed, start from 0 to be safe.
+- Parts: Command, Batches, Checkpoint table (mine), Next run (mine)
+- Limit: The command reads each batch, but it does not write it to the search index yet. That gap was there before my change, and I did not close it.
+
+### VaultDAO, merged 23 February 2026
+
+Built spending forecasts with a likely range, and alerts for unusual amounts, busy periods and new recipients. https://github.com/NovaGrids/VaultDAO/pull/111
+
+- Before: The analytics page showed charts of past spending. It could not say what came next, or point out a strange payment.
+- After: A new tab draws a trend line into the coming days with a likely range, and lists the payments that look unusual.
+- How it works: Add up the spending for each day. Fit a straight line through the days and extend it. The range is 1.96 standard deviations each way. Flag a payment that is more than 2 standard deviations from the average, and any new recipient.
+- Parts: Payments, Daily totals (mine), Forecast (mine), Alerts (mine), Analytics page
+- Limit: A straight line misses weekly patterns. The project has since replaced this tab with a simpler one.
+
+### Boxmeout, merged 21 January 2026
+
+Designed the first Postgres database: 12 tables, transactions that undo themselves on failure, and 38 tests. https://github.com/Netwalls/BOXMEOUT_STELLA/pull/32
+
+- Before: The server files for markets and users were lists of TODO notes. There was no database, so nothing could be saved.
+- After: Twelve Postgres tables hold users, markets and predictions. The three steps of a prediction are saved together, or not at all.
+- How it works: Check the market is open and the player has enough money. In one transaction: save the prediction, take the money, update the market. If any step fails, Postgres undoes all of them.
+- Parts: Player, Services (mine), Repositories (mine), Transaction (mine), Postgres (mine)
+- Limit: The project restarted its code in April 2026, so this version of the database is no longer the one in use.
+
+### PrediFi, merged 26 July 2026
+
+Added Postgres tables and indexes for faster queries, and a payout step that cannot pay the same reward twice. https://github.com/Web3Novalabs/predifi/pull/1416
+
+- Before: Common searches had no index to use, so Postgres could have to check every pool. People who created pools got no reward.
+- After: Indexes lead straight to the matching pools. A pool creator can be paid a share of the fee, once.
+- How it works: Add indexes that match the filters and sort orders people use most. Work out the reward as a share of the fee. Update the pool only "where not already paid". A second request changes nothing, even at the same moment.
+- Parts: Request, Rust API, Indexes (mine), Paid once check (mine), Postgres
+- Limit: The step records the reward in the database. It does not move money itself. I did not measure how much faster the queries became.
+
+### Xelma, merged 25 February 2026
+
+Made the system check incoming price data, and reject it when it is more than 5 minutes old or belongs to the wrong round. https://github.com/TevaLabs/Xelma-Blockchain/pull/55
+
+- Before: The contract took a price and nothing else. An old price, or one from another round, could decide who won.
+- After: A price now arrives with its time and its round. The contract checks both before anyone is paid.
+- How it works: Send the price, the time and the round number together. Reject it if the round number does not match. Reject it if it is more than 300 seconds old.
+- Parts: Price source, Data packet (mine), Round check (mine), Age check (mine), Payout
+- Limit: It checks the age and the round. It cannot tell whether the price itself is right.
 
 ## Education
 
