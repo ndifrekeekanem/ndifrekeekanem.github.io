@@ -1,13 +1,13 @@
 # Ndifreke Ekanem
 
-Ndifreke Ekanem is a data engineer who builds pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
+Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
 
 Website: https://ndifrekeekanem.github.io/
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 ## Looking for
 
-I am open to data engineering, analytics engineering and data analyst roles, including remote.
+I am open to data science, data engineering and analytics roles, including remote.
 
 ## Contact
 
@@ -19,7 +19,7 @@ I am open to data engineering, analytics engineering and data analyst roles, inc
 
 ## Skills
 
-Data engineering, Data pipelines, SQL, Python, Rust, TypeScript, On-chain data, Payment data, Dune Analytics, FastAPI, Data analysis, Machine learning, R, Excel, Power BI, Tableau
+Data science, Data engineering, Data pipelines, SQL, Python, Rust, TypeScript, On-chain data, Payment data, Dune Analytics, FastAPI, Data analysis, Machine learning, R, Excel, Power BI, Tableau, Hadoop, Big data
 
 ## Experience
 
@@ -89,6 +89,12 @@ BSc Computer Science, Kaduna State University, 2019 to 2023. Studied computer sc
 - Great Learning Academy: SQL for Data Science (2023); Data Visualization with Power BI (2023); Multivariate Time Series Forecasting in R (2023); TensorFlow with Python (2023); Marketing and Retail Analytics, Advanced (2023)
 - Kaggle: Intermediate Machine Learning (2023); Intro to Machine Learning (2023)
 - LinkedIn Learning: Learning Data Analytics Part 2: Extending and Applying Core Knowledge (2023)
+
+## Learning in 2027
+
+- Data engineering: Daily pipelines with Airflow; Live data with Kafka; Cloud warehouses with BigQuery
+- Big data: Hadoop (used before); Spark
+- AI engineering: Apps built on language models; Testing AI answers
 
 ## Projects
 

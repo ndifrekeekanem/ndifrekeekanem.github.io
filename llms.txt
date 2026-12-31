@@ -1,8 +1,8 @@
 # Ndifreke Ekanem
 
-> Ndifreke Ekanem is a data engineer who builds pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
+> Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
 
-I am open to data engineering, analytics engineering and data analyst roles, including remote.
+I am open to data science, data engineering and analytics roles, including remote.
 
 ## Profile
 

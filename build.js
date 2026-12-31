@@ -10,10 +10,14 @@ const CERTS=[['freeCodeCamp',[['Data Analysis with Python',2023],['Machine Learn
   ['Kaggle',[['Intermediate Machine Learning',2023],['Intro to Machine Learning',2023]]],
   ['LinkedIn Learning',[['Learning Data Analytics, Part 2',2023,'Learning Data Analytics Part 2: Extending and Applying Core Knowledge']]]];
 const NCERT=CERTS.reduce((n,[,c])=>n+c.length,0);
-const SKILLS=['Data engineering','Data pipelines','SQL','Python','Rust','TypeScript','On-chain data','Payment data','Dune Analytics','FastAPI','Data analysis','Machine learning','R','Excel','Power BI','Tableau'];
+const SKILLS=['Data science','Data engineering','Data pipelines','SQL','Python','Rust','TypeScript','On-chain data','Payment data','Dune Analytics','FastAPI','Data analysis','Machine learning','R','Excel','Power BI','Tableau','Hadoop','Big data'];
+// What I am learning: area, then topic and an optional short note. Used on the page and in the text profile.
+const LEARN=[['Data engineering',[['Daily pipelines with Airflow'],['Live data with Kafka'],['Cloud warehouses with BigQuery']]],
+  ['Big data',[['Hadoop','Used before'],['Spark']]],
+  ['AI engineering',[['Apps built on language models'],['Testing AI answers']]]];
 const LINKS=[['LinkedIn','https://www.linkedin.com/in/ndifreke-ekanem3101/'],['GitHub','https://github.com/Ndifreke000'],['Dune','https://dune.com/ndii'],['X','https://x.com/ndii_ekanem']];
-const SEEK='I am open to data engineering, analytics engineering and data analyst roles, including remote.';
-const ABOUT='Ndifreke Ekanem is a data engineer who builds pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.';
+const SEEK='I am open to data science, data engineering and analytics roles, including remote.';
+const ABOUT='Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.';
 
 const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;
@@ -23,17 +27,17 @@ const size=f=>{const b=fs.readFileSync(f),t=b.toString('latin1',12,16);return t=
 const save=(f,s)=>{fs.mkdirSync(require('path').dirname(f),{recursive:true});fs.writeFileSync(f,s)};
 
 // Structured data about me, shared by every page
-const ME={'@type':'Person','@id':U+'/#me',name:'Ndifreke Ekanem',url:U+'/',image:U+'/assets/meet.jpg',description:ABOUT,jobTitle:'Data Engineer',
+const ME={'@type':'Person','@id':U+'/#me',name:'Ndifreke Ekanem',url:U+'/',image:U+'/assets/meet.jpg',description:ABOUT,jobTitle:'Data Scientist',
   alumniOf:{'@type':'CollegeOrUniversity',name:'Kaduna State University'},
   knowsAbout:SKILLS,award:AWARDS,hasCredential:CERTS.flatMap(([o,c])=>c.map(([n,y,full])=>({'@type':'EducationalOccupationalCredential',name:full||n,dateCreated:String(y),credentialCategory:'certificate',recognizedBy:{'@type':'Organization',name:o}}))),
-  seeks:{'@type':'Demand',name:'Data engineering, analytics engineering or data analyst role',description:SEEK},sameAs:LINKS.map(l=>l[1])};
+  seeks:{'@type':'Demand',name:'Data science, data engineering or analytics role',description:SEEK},sameAs:LINKS.map(l=>l[1])};
 const SITE={'@type':'WebSite','@id':U+'/#site',url:U+'/',name:'Ndifreke Ekanem',inLanguage:'en',author:{'@id':U+'/#me'}};
 const list={'@type':'ItemList',name:'Projects by Ndifreke Ekanem',numberOfItems:PROJECTS.length,itemListElement:PROJECTS.map((p,i)=>({'@type':'ListItem',position:i+1,url:page(p),name:p.n}))};
 
 // Main page: fill the marked parts
 let s=fs.readFileSync('index.html','utf8');
 const fill=(k,v)=>{const a=`<!--${k}-->`,b=`<!--/${k}-->`,i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<i)throw Error('index.html has no '+k+' marker');s=s.slice(0,i+a.length)+v+s.slice(j)};
-fill('ld',ld({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':U+'/',url:U+'/',name:'Ndifreke Ekanem, data engineer',inLanguage:'en',dateCreated:'2026-12-29T00:00:00+01:00',dateModified:day+'T00:00:00+01:00',isPartOf:{'@id':U+'/#site'},mainEntity:{'@id':U+'/#me'}},ME,SITE,list,
+fill('ld',ld({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':U+'/',url:U+'/',name:'Ndifreke Ekanem, data scientist',inLanguage:'en',dateCreated:'2026-12-29T00:00:00+01:00',dateModified:day+'T00:00:00+01:00',isPartOf:{'@id':U+'/#site'},mainEntity:{'@id':U+'/#me'}},ME,SITE,list,
   {'@type':'VideoObject',name:'Meet Ndifreke Ekanem in 50 seconds',description:'An animated introduction to Ndifreke Ekanem: past projects and the roles of interest.',thumbnailUrl:U+'/assets/meet.jpg',contentUrl:U+'/assets/meet.mp4',uploadDate:'2026-12-29T12:33:47+01:00',duration:'PT51S'}]}));
 fill('wl',LEAD.map(k=>PROJECTS.find(p=>p.k===k)).map(p=>`<a href="projects/${p.k}/" data-open="${p.k}">${h(p.n)}</a>`).join(''));
 fill('pk',PROJECTS.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${h(p.n)}<small>${h(p.t)}</small></button>`).join(''));
@@ -41,6 +45,7 @@ fill('deck',GROUPS.map(c=>`<div class="gl">${c}</div>`).join('')+PROJECTS.map(p=
 fill('jobs',JOBS.map(j=>`<div class="emp ${j[5]||''}"><p>${h(j[0])}${j[3]?'<br>'+h(j[3]):''}</p><div><h3>${h(j[1])}</h3><p>${h(j[2])}</p></div><ul>${j[4].map(x=>`<li>${h(x)}</li>`).join('')}</ul></div>`).join(''));
 const certs=([o,c])=>`<h4>${o}</h4><ul>${c.map(([n,y])=>`<li>${n.replace('Power BI','Power&nbsp;BI')}<span>${y}</span></li>`).join('')}</ul>`;
 fill('CERTS',`<h3 class="big">${NCERT} certificates</h3>${CERTS.map(c=>`<div>${certs(c)}</div>`).join('')}`);
+fill('LEARN',`<h3 class="big">Learning in 2027</h3>${LEARN.map(([a,t])=>`<div><h4>${a}</h4><ul>${t.map(([n,x])=>`<li>${n}${x?`<span>${x}</span>`:''}</li>`).join('')}</ul></div>`).join('')}`);
 save('index.html',s);
 
 // Project pages
@@ -68,7 +73,7 @@ PROJECTS.forEach((p,i)=>{
     crumbs(['Home',U+'/'],['Projects',U+'/projects/'],[p.n,page(p)])]},
   `<article><p class="tool">${h(p.t)}, ${h(p.c.toLowerCase())}</p><h1>${h(p.n)}</h1><p class="lead">${h(p.s)}</p>${media}<div class="cols"><section><h2>Problem</h2><p>${h(p.p)}</p></section><section><h2>What I did</h2><p>${h(p.d)}</p></section><section><h2>Result</h2><p>${h(p.r)}</p></section><section><h2>Limit</h2><p>${h(p.x)}</p></section></div>${more(p)}${perf}${p.l.length?`<p class="btns">${p.k==='educhain'?'<button type="button" class="btn hot" data-live="educhain">Open the live site here</button>':''}${p.l.map(l=>`<a class="btn" href="${h(l[1][0]==='#'?'/'+l[1]:l[1])}">${h(l[0])}</a>`).join('')}</p>`:''}</article><p class="next">Next project: <a href="/projects/${nx.k}/">${h(nx.n)}</a></p>`));
 });
-save('projects/index.html',shell({title:'Projects by Ndifreke Ekanem, data engineer',desc:'Twenty data projects by Ndifreke Ekanem in SQL, Rust, TypeScript, Python, R, Excel, Power BI and Tableau, each with its result and its limits.',url:U+'/projects/',type:'website',img:U+'/assets/meet.jpg',graph:[{'@type':'CollectionPage','@id':U+'/projects/',url:U+'/projects/',name:'Projects by Ndifreke Ekanem',author:who,isPartOf:{'@id':U+'/#site'},mainEntity:list},crumbs(['Home',U+'/'],['Projects',U+'/projects/'])]},
+save('projects/index.html',shell({title:'Projects by Ndifreke Ekanem, data scientist',desc:'Twenty data projects by Ndifreke Ekanem in SQL, Rust, TypeScript, Python, R, Excel, Power BI and Tableau, each with its result and its limits.',url:U+'/projects/',type:'website',img:U+'/assets/meet.jpg',graph:[{'@type':'CollectionPage','@id':U+'/projects/',url:U+'/projects/',name:'Projects by Ndifreke Ekanem',author:who,isPartOf:{'@id':U+'/#site'},mainEntity:list},crumbs(['Home',U+'/'],['Projects',U+'/projects/'])]},
   `<h1>All my projects</h1><p class="lead">Each page has the problem, what I did, the result and its limits.</p>`+GROUPS.map(g=>`<h2>${g}</h2><ul class="all">${PROJECTS.filter(p=>p.c===g).map(p=>`<li><a href="/projects/${p.k}/">${h(p.n)}</a> <span class="tool">${h(p.t)}</span><br>${h(p.s)}</li>`).join('')}</ul>`).join('')));
 
 // Plain text for AI agents, robots and sitemap
@@ -127,6 +132,10 @@ ${AWARDS.map(a=>'- '+a).join('\n')}
 ## Certificates
 
 ${CERTS.map(([o,c])=>`- ${o}: ${c.map(([n,y,full])=>`${full||n} (${y})`).join('; ')}`).join('\n')}
+
+## Learning in 2027
+
+${LEARN.map(([a,t])=>`- ${a}: ${t.map(([n,x])=>n+(x?` (${x.toLowerCase()})`:'')).join('; ')}`).join('\n')}
 
 ## Projects
 
