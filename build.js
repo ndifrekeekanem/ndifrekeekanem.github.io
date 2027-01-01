@@ -40,7 +40,7 @@ const list={'@type':'ItemList',name:'Projects by Ndifreke Ekanem',numberOfItems:
 let s=fs.readFileSync('index.html','utf8');
 const fill=(k,v)=>{const a=`<!--${k}-->`,b=`<!--/${k}-->`,i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<i)throw Error('index.html has no '+k+' marker');s=s.slice(0,i+a.length)+v+s.slice(j)};
 fill('ld',ld({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':U+'/',url:U+'/',name:'Ndifreke Ekanem, data scientist',inLanguage:'en',dateCreated:'2026-12-29T00:00:00+01:00',dateModified:day+'T00:00:00+01:00',isPartOf:{'@id':U+'/#site'},mainEntity:{'@id':U+'/#me'}},ME,SITE,list,
-  {'@type':'VideoObject',name:'Meet Ndifreke Ekanem in 50 seconds',description:'An animated introduction to Ndifreke Ekanem: past projects and the roles of interest.',thumbnailUrl:U+'/assets/meet.jpg',contentUrl:U+'/assets/meet.mp4',uploadDate:'2026-12-29T12:33:47+01:00',duration:'PT51S'}]}));
+  {'@type':'VideoObject',name:'Meet Ndifreke Ekanem in a minute',description:'An animated introduction to how Ndifreke Ekanem works with data.',thumbnailUrl:U+'/assets/intro.jpg',contentUrl:U+'/assets/intro.mp4',uploadDate:'2027-01-01T01:00:00+01:00',duration:'PT60S'}]}));
 fill('wl',LEAD.map(k=>PROJECTS.find(p=>p.k===k)).map(p=>`<a href="projects/${p.k}/" data-open="${p.k}">${h(p.n)}</a>`).join(''));
 fill('pk',PROJECTS.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${h(p.n)}<small>${h(p.t)}</small></button>`).join(''));
 const PX=require('./pics.js');

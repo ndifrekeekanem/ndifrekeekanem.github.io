@@ -3,7 +3,7 @@
 Ndifreke Ekanem is a data scientist moving into data engineering, who builds models and pipelines that turn messy payment and on-chain data into something teams can trust. Open to work, including remote.
 
 Website: https://ndifrekeekanem.github.io/
-Updated: 2026-12-31
+Updated: 2027-01-01
 
 ## Looking for
 
