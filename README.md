@@ -22,7 +22,7 @@ After changing `assets/data.js` or `assets/details.js`, run `node build.js` and 
 | `assets/demos.js`, `assets/demos.css` | One working demo for each project, and the window for live sites |
 | `assets/details.js` | The longer notes on each project page |
 | `assets/news.json`, `assets/starknet.json`, `assets/sales.json` | Data for three demos, loaded only when they open |
-| `assets/intro.mp4`, `assets/intro-tall.mp4` | My animated introduction |
+| `assets/meet.mp4` | My animated introduction |
 | `assets/viction.js` | Figures published in my Viction dashboard on Dune |
 | `assets/data.js` | Projects, jobs and the cost model figures |
 | `build.js` | Writes the project pages, structured data, sitemap and plain-text profile from `data.js` |
